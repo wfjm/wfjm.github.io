@@ -5,3 +5,4 @@ Gemfile.lock
 .jekyll-cache
 .jekyll-metadata
 *.md.html
+tmp*

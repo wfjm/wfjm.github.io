@@ -2,7 +2,7 @@
 title:  "Architecture"
 #
 my:
-  changedate: 2023-01-31
+  changedate: 2026-12-25
 ---
 
 {% capture caption_Fig_I_1 %}
@@ -292,10 +292,10 @@ and
 <a href="{{site.my.w11.tree}}/rtl/vlib/xlib">xlib</a>
 , respectively. 
 The w11a uses distributed RAMs for the general-purpose register file
-(see <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_gpr.vhd">pdp11_gpr.vhd</a>)
-the SAR/SDR register file in the MMU (see 
-<a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_mmu_sadr.vhd">
-  pdp11_mmu_sadr.vhd</a>)
+(see <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_gr.vhd">pdp11_gr.vhd</a>)
+the PAR/PDR register file in the MMU
+(see <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_mmu_padr.vhd">
+  pdp11_mmu_padr.vhd</a>)
 and small fifo's (see 
 <a href="{{site.my.w11.blob}}/rtl/vlib/memlib/fifo_1c_dram_raw.vhd">
   fifo_1c_dram_raw.vhd</a>).

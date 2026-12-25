@@ -35,7 +35,7 @@ The <code>KW11-P</code> can generate an interrupt when a configurable
 value of the counter is reached, or just count and be used to measure time
 with a resolution of down to 10 &micro;s.
 The DEC manual
-<a href="{{site.my.bitsaver.dec}}/unibus/DEC-11-HPWB-D_KW11P_Oct72.pdf">
+<a href="{{site.my.bitsaver.dec}}/unibus/KW11-P/DEC-11-HPWB-D_KW11P_Oct72.pdf">
   DEC-11-HPWB-D</a> describes many implementation details but lacks a
 complete description of the functional behavior.
 The remaining ambiguities were resolved by inspection of
@@ -70,7 +70,7 @@ I added the <code>KW11-P</code> with three use cases in mind:
     feasible. This allows writing interrupt tests which execute in a
     few 100 instructions, very nice for fast behavioral simulations,
     like in Section B of
-    <a href="{{site.my.w11.blob}}/tools/tbench/w11a_kw11p/test_kw11p_int.tcl">
+    <a href="{{site.my.w11.blob}}/tools/tbench/kw11p/test_kw11p_int.tcl">
       test_kw11p_int.tcl</a>.
   </li>
   <li>as a high-resolution timer for test benches.
