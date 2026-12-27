@@ -6,6 +6,9 @@ url: https://wfjm.github.io
 email: w.f.j.mueller@gsi.de
 markdown: kramdown
 #
+# replaces the default list, thus Gemfile* must be included
+exclude: [CLAUDE.md, tmp-ai-claude, Gemfile, Gemfile.lock]
+#
 defaults:
 #   default for pages/posts: layout and permalink ---------
   -
