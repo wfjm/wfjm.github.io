@@ -37,6 +37,8 @@
 
 - text: Installation & Usage
   url:  /home/w11/inst/
+- text: FPGA Boards
+  url:  /home/w11/inst/boards.html
 - text: Build System
   url:  /home/w11/inst/buildsystem.html
 - text: System Images
