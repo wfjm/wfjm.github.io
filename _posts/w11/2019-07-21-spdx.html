@@ -82,12 +82,12 @@ my:
   - date: 2019-07-26
     comid: 9f35e48
     stat: [  22,  66,  24]
-    files: 'tb/*/tb_*.dat etc'
+    files: 'tb/*/tb_*.dat etc.'
     comm: add tags
   - date: 2019-07-26
     comid: 146fea4
     stat: [  31,  79,  92]
-    files: 'remaing files'
+    files: 'remaining files'
     comm: add tags
 ---
 <h2>Use SPDX license disclaimers</h2>
@@ -111,16 +111,16 @@ Up to June 2019, most source files had a boilerplate license disclaimer
 // or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
 // for complete details.
 </pre>
-or a one line license reference
+or a one-line license reference
 <pre class="code">
 // License disclaimer see License.txt in $RETROBASE directory
 </pre>
 <p>
-The boilerplate text bloats the codebase. It contributes about 8100 of the
+The boilerplate text bloats the code base. It contributes about 8100 of the
 254000 lines of code or 3.2% (as of release w11a_V0.78, see
 <a href="../../home/w11/proj/statistics.html">code statistics</a>).
-The short license reference on the other side becomes ambiguous when a file
-is seen(copied) out of context and is thus potentially useless.
+The short license reference, on the other hand, becomes ambiguous when a file
+is seen (copied) out of context and is thus potentially useless.
 What is clearly needed is a <i>concise</i>, <i>unambiguous</i>, and
 <i>universally accepted</i> license disclaimer.
 </p>
@@ -142,8 +142,8 @@ The Linux kernel developers started to use SPDX license tags with kernel
 version 4.14 (see
 <a href="https://www.kernel.org/doc/html/latest/process/license-rules.html">
   Linux kernel licensing rules</a>)
-and have recently converted a large part of the codebase
-to SPDX tags in a series of large commits for version 5.2 ( see
+and have recently converted a large part of the code base
+to SPDX tags in a series of large commits for version 5.2 (see
 <a href="{{page.my.linux_git}}/commit/?id=2c1212de6">1</a>,
 <a href="{{page.my.linux_git}}/commit/?id=86c2f5d65">2</a>,
 <a href="{{page.my.linux_git}}/commit/?id=2f4c53349">3</a>,
@@ -152,7 +152,7 @@ to SPDX tags in a series of large commits for version 5.2 ( see
 </p>
 
 <p>
-This motivated me to use SPDX tags in the w11 codebase.   
+This motivated me to use SPDX tags in the w11 code base.   
 All w11 source files have been modified to start with a two-line
 license and copyright disclaimer of the form 
 </p>

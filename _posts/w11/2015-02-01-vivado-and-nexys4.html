@@ -27,10 +27,10 @@ were sobering. Vivado synthesis failed with hundreds of warnings
 <p>
 Vivado simply didn't understand the coding style used in the w11 project,
 while ISE had no problems and happily produced bitfiles for Spartan-based
-boards with the same codebase.
+boards with the same code base.
 </p>
 <p>
-Vivado 2013.3 did a little better, only 137 instead of over 250 warnings,
+Vivado 2013.3 did a little better, with only 137 instead of over 250 warnings,
 but now timing closure failed with
 </p>
 <pre class="code">
@@ -41,13 +41,13 @@ but now timing closure failed with
 </pre>
 <p>
 Vivado synthesis produced a very long logic path with 19 LUTs, while ISE
-happily produced performing implementations with the same code base.
+happily produced well-performing implementations with the same code base.
 </p>
 
 <h3>2014: Improvements</h3>
 <p>
 Vivado 2014.1 was the first version that seemed to handle the w11 code
-properly, For a <code>sys_w11a_n4</code> design is Vivado was faster in
+properly. For a <code>sys_w11a_n4</code> design, Vivado was faster in
 real time
 </p>
 <pre class="code">
@@ -71,11 +71,11 @@ compared to ISE with 1333 slices.
 
 <h3>2015: Nexys4 procurement</h3>
 <p>
-In January 2015 I procured a Nexys4 board. With Vivado 2014.4 I got within a
-few days a running <code>sys_w11a_n4</code> design which booted a
-2.11BSD system.
+In January 2015 I procured a Nexys4 board. With Vivado 2014.4, I had a
+running <code>sys_w11a_n4</code> design, which booted a 2.11BSD system, within a
+few days.
 
 <div class="notebox">
-  <b>2019-07-27:</b> The Nexys4 board is now broken, see
-  <a href="2019-07-27-nexys4-obituary.html">blog post</a>
+  <b>2019-07-27:</b> The Nexys4 board is now broken, see the
+  <a href="2019-07-27-nexys4-obituary.html">blog post</a>.
 </div>

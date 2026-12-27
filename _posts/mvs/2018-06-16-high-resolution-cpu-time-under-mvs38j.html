@@ -1,5 +1,5 @@
 ---
-title: "Reliable High-Resolution CPU time under MVS 3.8J"
+title: "Reliable High-Resolution CPU Time under MVS 3.8J"
 tags:  ["mvs"]
 my:
 #  changedate: 2022-04-21
@@ -10,12 +10,13 @@ my:
 The <code>s370_perf</code> instruction time benchmark (see
 <a href="{{site.my.mvs_sp.top}}">project</a> and
 <a href="https://wfjm.github.io/blogs/mvs/2018-05-06-hercules-instruction-times-first-analysis.html">posting</a>)
-uses currently the elapsed time retrieved with <code>STCK</code> for all
-timing measurements. Mark L. Gaubatz commented rightfully that CPU time
+currently uses the elapsed time retrieved with <code>STCK</code> for all
+timing measurements. Mark L. Gaubatz rightly commented that CPU time
 should be used as the basis of all performance measurements (see
 <a href="https://groups.yahoo.com/neo/groups/hercules-390/conversations/messages/83140">message</a>, see
 <a href="https://groups.yahoo.com/neo/groups/hercules-390/conversations/topics/83139">topic</a>).
-To implement this one needs a low overhead method to access the task CPU time with high resolution, best with microsecond precision.
+To implement this, one needs a low-overhead method to access the task CPU time
+with high resolution, preferably with microsecond precision.
 </p>
 
 <p>
@@ -35,9 +36,9 @@ are not available, most notably
 </ul>
 
 <p>
-Tom Armstrong pointed me to a function <code>CPUTIM</code> which is included
+Tom Armstrong pointed me to a function <code>CPUTIM</code>, which is included
 in the Algol F IVP code <code>IEXSAMP4</code> and used for algorithm timing.
-It essentially returns the sum of the <code>ACB</code> fields
+It essentially returns the sum of the <code>ASCB</code> fields
 <code>ASCBEJST</code> and <code>ASCBSRBT</code>. The essential drawback is
 that these fields are only updated after each dispatch, and a test quickly
 showed that the CPU time retrieved this way has errors of up to 170 ms
@@ -48,9 +49,9 @@ showed that the CPU time retrieved this way has errors of up to 170 ms
 When searching for other <i>'cpu time from ASCBEJST'</i> methods I stumbled
 across the <code>TIMED</code> function included in the 1998 edition of the
 <code>KERNLIB</code> section of the <code>CERN PACKLIB</code> (see
-<a href="https://accserv.lepp.cornell.edu/svn/packages/cern/98/src/packlib/kernlib/kerngen/obsolete/kernibm/symvs/timexxa.s">sourcecode</a>).
+<a href="https://accserv.lepp.cornell.edu/svn/packages/cern/98/src/packlib/kernlib/kerngen/obsolete/kernibm/symvs/timexxa.s">source code</a>).
 This function calls the <code>SVC CALLDISP</code> to force an update of
-<code>ASCBEJST</code>. Turns out that this works under <code>MVS/SE</code>,
+<code>ASCBEJST</code>. It turns out that this works under <code>MVS/SE</code>,
 but not under <code>MVS 3.8J</code>. A <code>WAIT</code> on a fall-through
 <code>ECB</code> (see
 <a href="https://groups.google.com/forum/#!topic/bit.listserv.ibm-main/FRuYz33wUGs">posting</a>)
@@ -58,10 +59,11 @@ also doesn't work under <code>MVS 3.8J</code>.
 </p>
 
 <p>
-A comment in the <code>TIMED</code> function finally pointed me to the proper solution. The comment states effectively:
+A comment in the <code>TIMED</code> function finally pointed me to the
+proper solution. The comment effectively states:
 </p>
 <div class="mind2em">
-  for on non-SE systems use <code>ASCBEJST + (TOD - LCCADTOD)</code>.
+  on non-SE systems use <code>ASCBEJST + (TOD - LCCADTOD)</code>.
 </div>
 
 <p>
@@ -70,12 +72,12 @@ of the last dispatch. So I searched the whole <code>MVS 3.8J</code> code base
 for code using <code>LCCADTOD</code>. Easy to do after a full export with the
 hercexport tool (see posting on
 <a href="https://wfjm.github.io/blogs/mvs/2018-06-03-hercexport-and-tk4m-takeout.html">
-hercexport and tk4- takeout</a>) and a simple
+hercexport and tk4- takeout</a>). A simple
 </p>
 <pre class="code">
   find -name "*.mac" -type f -print0 | xargs -0 grep -l ",LCCADTOD"
 </pre>
-lists all PDS members with code accessing directly <code>LCCADTOD</code>.
+lists all PDS members with code directly accessing <code>LCCADTOD</code>.
 The essential hits are 
 <div class="mind2em">
   <code>./cbt001.341/cbtcov.file185/cputime.mac</code>
@@ -98,14 +100,14 @@ fine and returns a high-resolution CPU time.
 
 <p>
 However, the key trick of this method, that the time since the last dispatch
-is added, causes also a vulnerability. If a dispatch occurs between the
-subtract of <code>LCCADTOD</code> and the add of <code>ASCBEJST</code> the
-CPU time spent during the previous dispatch is double-counted. Not very likely
-to happen, but possible, especially on a single CPU system with some I/O load.
+is added, also causes a vulnerability. If a dispatch occurs between the
+subtraction of <code>LCCADTOD</code> and the addition of <code>ASCBEJST</code>,
+the CPU time spent during the previous dispatch is double-counted. Not very
+likely to happen, but possible, especially on a single CPU system with some I/O load.
 To protect against this vulnerability, I store the <code>LCCADTOD</code> value
 at the beginning of the function and check after all arithmetic whether the
 <code>LCCADTOD</code> value changed. If yes, a dispatch happened, and the
-whole procedure is simply re-tried. Taken all together the core of my
+whole procedure is simply retried. Taken all together, the core of my
 <code>CPUTIM</code> method looks like
 </p>
 <pre class="code">
@@ -153,24 +155,24 @@ SAVDTOD  DS    1D
 Any comments on the function logic are very much appreciated, especially on
 </p>
 <ul>
-  <li>is this solution portable also to current MVS versions ?</li>
+  <li>is this solution also portable to current MVS versions?</li>
   <li>is there still any hidden vulnerability that affects timing
-    precision ?</li>
+    precision?</li>
   <li>should the <code>SRB</code> time be included (like in the ALGOL
-    example), or not (like in CERNLIB and CBT) ?</li>
+    example), or not (like in CERNLIB and CBT)?</li>
 </ul>
 
 <p>
-A test code with the logic described above is available as part of
-<a href="{{site.my.mvs_sp.top}}">s370_perf project</a>, see
+A test code with the logic described above is available as part of the
+<a href="{{site.my.mvs_sp.top}}">s370-perf project</a>, see
 <a href="{{site.my.mvs_sp.blob}}/codes/test_cputime.asm">source file</a>
 and
-<a href="{{site.my.mvs_sp.blob}}/codes/test_cputime.JES">JCL template</a>
-, to be used with the
+<a href="{{site.my.mvs_sp.blob}}/codes/test_cputime.JES">JCL template</a>,
+to be used with the
 <a href="{{site.my.mvs_ht.blob}}/doc/hercjis.md">hercjis</a> preprocessor.
 
 <div class="notebox">
-  For original posting to
+  For the original posting to
   <a href="https://groups.yahoo.com/neo/groups/H390-MVS/info">
     Yahoo! Group - H390-MVS</a>
   see

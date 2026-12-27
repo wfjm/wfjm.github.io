@@ -13,23 +13,23 @@ The Kernel page-table isolation
 (<a href="https://en.wikipedia.org/wiki/Kernel_page-table_isolation">KPTI</a>)
 patches recently introduced to mitigate the
 <a href="https://en.wikipedia.org/wiki/Meltdown_(security_bug)">Meltdown</a>
-security vulnerability increases the overhead seen by system calls and will
+security vulnerability increase the overhead seen by system calls and will
 thus impact system performance.
 I wondered whether that can be seen with
 <a href="https://en.wikipedia.org/wiki/Hercules_(emulator)">Hercules</a>,
 and indeed there are cases where the instruction timing
-<i>increases by more than a factor of two</i> !
+<i>increases by more than a factor of two</i>!
 </p>
 
 <p>
 I used the
 <a href="{{site.my.mvs_sp.blob}}/README.md">s370_perf</a>
 instruction time benchmark, now available as GitHub project
-<a href="{{site.my.mvs_sp.top}}">wfjm/s370_perf</a>.
+<a href="{{site.my.mvs_sp.top}}">wfjm/s370-perf</a>.
 </p>
 
 <p>
-I ran the benchmark, under <code>MVS 3.8J</code> with
+I ran the benchmark under <code>MVS 3.8J</code> with
 <a href="https://en.wikipedia.org/wiki/Hercules_(emulator)">Hercules</a>
 as included in
 {% include wbm-link.html
@@ -39,7 +39,7 @@ as included in
 in a dual CPU configuration (<code>NUMCPU=2 MAXCPU=2</code>) before and after
 the updates fighting Spectre/Meltdown were installed.
 The <code>CS</code>, <code>CDS</code>, and <code>TS</code> tests in the
-<i>lock missed</i> configuration show a clear effect, times are up by more
+<i>lock missed</i> configuration show a clear effect; times are up by more
 than a factor of two, and all other tests stay the same within measurement
 precision. See the test reports
 </p>
@@ -66,15 +66,15 @@ code contains
 <pre class="code">
   if (sysblk.cpus > 1)  <a href="http://man7.org/linux/man-pages/man2/sched_yield.2.html">sched_yield()</a>;
 </pre>
-to get spinlocks in the <i>lock missed</i> case efficiently handled.
+to handle spinlocks efficiently in the <i>lock missed</i> case.
 That's why the lock missed case shows a  substantially slower instruction
-time than the lock taken case (which takes only about 80-90 &micro;s). So this
+time than the lock taken case (which takes only about 80-90 ns). So this
 test is essentially a system call benchmark, thus very sensitive to the
 KPTI patch.
 
 <p>
 Really nice to see this with such clarity.
-The practical impact for normal code is likely negligible though,
+The practical impact for normal code is likely negligible though;
 that's why I resisted the temptation to title the thread
 <i>'Hercules a factor 2 slower'</i> :).
 </p>
@@ -95,44 +95,44 @@ The Meltdown vulnerability is caused by a combination of
 <p>
 The key culprit is the delayed exceptions. This is a feature of the concrete
 implementation of the processor architecture, not of a processor architecture
-itself. Therefore for example Intel has this unfortunate feature, while
+itself. Therefore, for example, Intel has this unfortunate feature, while
 AMD claims it has not.
 </p>
 
 <p>
 Vulnerable is the host CPU and of course not an emulated CPU. The side-channel
-attack requires good time resolution, so it's imho unlikely that System/390
+attack requires good time resolution, so it's IMHO unlikely that System/390
 code executed by Hercules can be either source or target of an attack.
 </p>
 
 <p>
 What one sees is only the performance impact coming from the mitigation action.
 The Kernel page-table isolation (KPTI) patches rolled out by all OS vendors
-slow down system calls, the amount depends on CPU generation and OS version.
+slow down system calls; the amount depends on CPU generation and OS version.
 Newer Intel CPUs, Haswell or later, support Process Context Identifiers (PCID),
 and newer Kernels, like Linux 4.14.11 and later, can use this to reduce the
-performance impact of KPTI. In general older CPUs with older OS versions will
+performance impact of KPTI. In general, older CPUs with older OS versions will
 take a bigger performance hit than newer CPUs with newer Kernel versions.
 </p>
 
 <p>
-The text case <code>sys1</code> shown in the last posting was generated on
+The test case <code>sys1</code> shown in the last posting was generated on
 </p>
 <ul>
   <li>Intel(R) Core(TM)2 Duo CPU  E8400</li>
   <li>Ubuntu 16.04 LTS with a 4.4.0 Linux Kernel</li>
 </ul>
 
-I've done another test case <code>nbk2</code> on
+I've run another test case <code>nbk2</code> on
 <ul>
   <li>Intel(R) Core(TM) i5 CPU M520</li>
   <li>Ubuntu 14.04 LTS with a 3.13.0 Linux Kernel</li>
-  <li>VitualBox 5.0.12 r104815</li>
+  <li>VirtualBox 5.0.12 r104815</li>
   <li>Windows 7</li>
 </ul>
 
 <p>
-The test reports are under
+The test reports are at
 </p>
 <ul>
   <li><a href="{{site.my.mvs_sp.blob}}/data/2018-01-21_nbk2-a.dat">{{site.my.mvs_sp.blob}}/data/2018-01-21_nbk2-a.dat</a></li>
@@ -172,20 +172,20 @@ Observations are
   <li>simple instructions, like <code>LR</code>, <code>LA</code>,
     <code>L</code>, or <code>ST</code>, have very similar speeds on both
     systems.</li>
-  <li>lock misses are apparently more costly in a Linux under VitualBox under
-    Windows environment. Not too astonishing, most likely all three layers
+  <li>lock misses are apparently more costly in a Linux under VirtualBox under
+    Windows environment. Not too astonishing; most likely all three layers
     get into action to process the <code>sched_yield()</code>.</li>
   <li>the relative KPTI patch impact is smaller on the nbk2 system,
-    which is slow anyway. So hard to judge what's behind this.</li>
+    which is slow anyway. So it's hard to judge what's behind this.</li>
 </ul>
   
 <p>
-Both systems fall likely in the <i>'old CPU'</i> plus <i>'old Kernel'</i>
+Both systems likely fall into the <i>'old CPU'</i> plus <i>'old Kernel'</i>
 category and thus show the worst-case impact of the KPTI kernel patches.
 </p>
 
 <div class="notebox">
-  For original posting to
+  For the original posting to
   <a href="https://groups.yahoo.com/neo/groups/hercules-390/info">
     Yahoo! Group - Hercules-390</a>
   see

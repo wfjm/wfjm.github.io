@@ -1,5 +1,5 @@
 ---
-title: "All Coverity detected defects fixed"
+title: "All Coverity-detected defects fixed"
 tags:  ["w11"]
 #
 my:
@@ -86,7 +86,7 @@ my:
     state: FIXED
     date: 2018-09-22
     comid: 700eb23
-    comm: BUGFIX - leaked file id's under some conditions
+    comm: BUGFIX - leaked file ids under some conditions
   - class: Rw11VirtTapeTap.cpp:137
     state: FIXED
     date: 2018-09-22
@@ -131,7 +131,7 @@ my:
     comid: 2a50d35
     comm: BUGFIX - string wasn't null-terminated
 # ------------------------------------------------
-  - type: argument in wrong order
+  - type: arguments in wrong order
   - class: RtclArgs.cpp:247
     state: FIXED
     date: 2018-09-22
@@ -155,7 +155,7 @@ my:
     comid: 0913863
 
 ---
-<h2>All Coverity detected defects fixed in backend code</h2>
+<h2>All Coverity-detected defects fixed in backend code</h2>
 
 <p>
 <a href="https://scan.coverity.com/">Coverity Scan</a> is a
@@ -181,9 +181,9 @@ The GitHub project
 <a href="https://github.com/wfjm/w11">wfjm/w11</a>
 was registered on 2018-08-21 with <i>Coverity Scan</i> as project
 <a href="https://scan.coverity.com/projects/wfjm-w11">wfjm-w11</a>.
-The C++ backend codebase (under
+The C++ backend code base (under
 <a href="{{site.my.w11.tree}}/tools/src">tools/src</a>)
-is since then submitted to <i>Coverity Scan</i> after each significant
+has since then been submitted to <i>Coverity Scan</i> after each significant
 code update. During the whole time, Coverity Scan version 2017.07 was used.
 </p>
 
@@ -209,9 +209,9 @@ genuine bugs, which only by chance didn't create malfunctions up to now.
 
 <p>
 The last defect was fixed on 2019-06-14 with commit
-<a href="{{site.my.w11.comm}}/c858427">c858427</a>, at this point, the
+<a href="{{site.my.w11.comm}}/c858427">c858427</a>; at this point, the
 <a href="https://scan.coverity.com/projects/wfjm-w11">wfjm-w11</a>
-codebase was <i>free of defects</i>.
+code base was <i>free of defects</i>.
 </p>
 
 <p>

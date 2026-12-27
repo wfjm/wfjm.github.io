@@ -7,7 +7,7 @@ my:
 
 {% capture caption_Fig_I_1 %}
     Fig I-1: w11a main sequencer state flow.
-    Description of symbol and color code 
+    For a description of the symbols and color code, 
     <a href="{{site.my.w11.blob}}/doc/w11a_seq_flow.md">see annotation</a>.
     Also available as 
     <a href="/downloads/w11/pictures/wfjm-w11a_seq_flow_rev569.svg">
@@ -25,7 +25,7 @@ my:
 <p>
 The microarchitecture of the w11a core is similar to the original 11/70 
 processor, the KB11-C CPU. Little parallelism and pipelining, just prefetch 
-of the next instruction, and even that only when the current instruction is 
+of the next instruction, and even that only when the current instruction has a 
 register destination. The goal was '<i>to get it working</i>'.
 The w11a core 
 (see <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_core.vhd">pdp11_core.vhd</a>) 
@@ -47,18 +47,18 @@ is composed of four main units:
 </ul>
 
 <p>
-The main difference to the KB11-C is that the w11a is not a microcoded design
-but based on a large sequencer state machine with currently 113 states and
+The main difference from the KB11-C is that the w11a is not a microcoded design
+but is based on a large sequencer state machine with currently 113 states and
 584 transitions. The number of states is significantly smaller than in the
 original 11/70 for two reasons: the FPP interface isn't implemented yet and 
-the bus interface and memory handling is factored out into a separate vmbox 
+the bus interface and memory handling are factored out into a separate vmbox 
 state machine.
 The w11a main sequencer state flow graph is shown in 
 <a href="#Fig_I-1">Figure I-1</a> (also as 
 <a href="/downloads/w11/pictures/wfjm-w11a_seq_flow_rev569.svg">svg</a>
 and 
 <a href="/downloads/w11/pictures/wfjm-w11a_seq_flow_rev569_a4wrap.pdf">pdf</a>).
-The symbols and color code used in this flow chart is explained in the
+The symbols and color code used in this flow chart are explained in the
 document 
 <a href="{{site.my.w11.blob}}/doc/w11a_seq_flow.md">w11a_seq_flow.md</a>.
 </p>
@@ -79,18 +79,18 @@ CPU with control registers within the processor, e.g. in the MMU, and the
 peripherals. The ibus is a simple synchronous single master - multiple slave 
 bus. The control signals support the bus cycle types 
 of a <a href="https://en.wikipedia.org/wiki/Unibus">UNIBUS</a>. To support
-the I/O emulation and the debug interface additional access modifiers 
+the I/O emulation and the debug interface, additional access modifiers 
 were added to distinguish between 'CPU', 'console', and 'remote access' cycles.
 The ibus (see definitions in 
 <a href="{{site.my.w11.blob}}/rtl/ibus/iblib.vhd">iblib.vhd</a>)
 is implemented with two VHDL records, a master request and a slave response,
 giving very compact port maps. The slave responses are simply or'ed.
 The handling of an interrupt request and acknowledge is done with separate
-signals, the interrupt line to vector/priority mapping is done by an
+signals; the interrupt line to vector/priority mapping is done by an
 arbiter module (see <a
 href="{{site.my.w11.blob}}/rtl/ibus/ib_intmap.vhd">ib_intmap.vhd</a>).
-A system has one ibus per processor core, a multi-core system will have
-multiple ibus'es, like the PDP-11/70mP had a UNIBUS associated with each
+A system has one ibus per processor core; a multi-core system will have
+multiple ibuses, just as the PDP-11/70mP had a UNIBUS associated with each
 processor.
 </p>
 
@@ -101,12 +101,12 @@ main components of a system to an external control entity. The rbus is again a
 simple synchronous single master - multiple slave bus with an implementation
 quite similar to the ibus (see definitions in 
 <a href="{{site.my.w11.blob}}/rtl/vlib/rbus/rblib.vhd">rblib.vhd</a>).
-Via a rbus to w11a core 'control port' interface (see 
+Via an rbus to w11a core 'control port' interface (see 
 <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_core_rbus.vhd">
   pdp11_core_rbus.vhd</a>)
-the rbus master can control the CPU (start, stop, step etc) and access all
-processor and devices registers as well as the main memory. 
-This interface provides also a 4096 words rbus to ibus or <b>rb2ib</b> window
+the rbus master can control the CPU (start, stop, step, etc.) and access all
+processor and device registers as well as the main memory. 
+This interface also provides a 4096-word rbus-to-ibus or <b>rb2ib</b> window
 which maps the ibus address space into the rbus address space. ibus accesses
 via this window are marked as 'remote' accesses (via the <code>racc</code>
 signal) and can be distinguished from CPU-originated accesses.
@@ -135,14 +135,14 @@ In this case, the rlink-to-rbus bridge (see
 <a href="{{site.my.w11.blob}}/rtl/vlib/rlink/rlink_core.vhd">rlink_core.vhd</a>)
 is the local rbus master which can be remotely controlled from a
 <b>backend server</b> via the communication channel. The rlink protocol
-supports register reads and writes, block transfers, and a simple interrupt
+supports register reads and writes, block transfers, and simple interrupt
 handling via 'attention' messages. It is protected with a 18 bit CRC (see 
 <a href="{{site.my.w11.blob}}/rtl/vlib/comlib/crc16.vhd">crc16.vhd</a>)
 to detect transmission errors. The implementation is based on an extended symbol
 space with 261 symbols, 256 to represent the states of a data byte and 5
 additional symbols <code>IDLE</code>, <code>SOP</code>, <code>EOP</code>,
 <code>NAK</code>, and <code>ATTN</code> used as packet delimiters
-and for other control purposes and was inspired by the usage of D- and 
+and for other control purposes, and was inspired by the usage of D- and 
 K-symbols in optical link protocols. The symbol space is mapped into an
 8 bit data stream with a simple escaping mechanism (see 
 <a href="{{site.my.w11.blob}}/rtl/vlib/comlib/cdata2byte.vhd">cdata2byte.vhd</a>
@@ -169,7 +169,7 @@ In the current systems, the rlink communication is done via
     and
     <a href="{{site.my.w11.blob}}/rtl/vlib/serport/serport_uart_tx.vhd">
       serport_uart_tx.vhd</a>)
-    supports baud rates up to 12 Mbaud. The baud rate is detected automatically
+    supports baud rates up to 12 MBaud. The baud rate is detected automatically
     by a BREAK + 0x80 sync character sequence (see
     <a href="{{site.my.w11.blob}}/rtl/vlib/serport/serport_uart_autobaud.vhd">
       serport_uart_autobaud.vhd</a>).
@@ -177,9 +177,9 @@ In the current systems, the rlink communication is done via
     on Nexys4 and subsequent Digilent boards allows up to 12 MBaud.
     With the
     <a href="https://www.ftdichip.com/Products/ICs/FT232R.htm">FT232R</a>
-    on the Nexys3 Baud rates of 2 MBaud are possible.
-    With the onboard RS232 ports of the s3board and the Nexys2 boards, the
-    maximal Baud rate is 460800 when a USB-RS232 adapter is directly
+    on the Nexys3, baud rates of 2 MBaud are possible.
+    With the onboard RS232 ports of the S3board and the Nexys2 boards, the
+    maximum baud rate is 460800 when a USB-RS232 adapter is directly
     connected. The rate  is limited by the RS232 transceivers.
   </li>
   <li> a USB FIFO interface using the onboard
@@ -190,11 +190,11 @@ In the current systems, the rlink communication is done via
       fx2_2fifoctl_ic.vhd</a>)
     provides two endpoints and a data transfer speed of up to 30 MByte/sec and
     a request-response rate of 4 kHz, limited by the USB 2.0 timing structure.
-    The FX2 firmware supports besides data transfers to a running FPGA design
+    The FX2 firmware supports, besides data transfers to a running FPGA design,
     also the configuration of the FPGA via JTAG (see
     <a href="{{site.my.w11.tree}}/tools/fx2/src">sources</a>
     and
-    <a href="{{site.my.w11.tree}}/tools/fx2/bin">pre-build images</a>).
+    <a href="{{site.my.w11.tree}}/tools/fx2/bin">pre-built images</a>).
   </li>
 
 </ul>
@@ -214,7 +214,7 @@ Sending a character to the emulated console involves the following steps:
   <li>the controller logic clears the <code>xrdy</code> (transmit ready) bit
     in the <code>csr</code> (control status register) and asserts the
     <code>RB_LAM</code> signal for one cycle.</li>
-  <li>this will set a bit in the attention mask of the rbus controller, and in
+  <li>this will set a bit in the attention mask of the rbus controller and, in
     case the mask was clear before, trigger the sending of an <code>ATTN</code>
     symbol to the backend server.</li>
   <li>the backend server, upon reception of the <code>ATTN</code> symbol, will
@@ -226,8 +226,8 @@ Sending a character to the emulated console involves the following steps:
     remote read of the <code>xbuf</code> register via rbus and the rb2ib
     window.</li>
   <li>the remote read of the <code>xbuf</code> will return the character to
-    the backend server, set the <code>xrdy</code> bit in the <code>csr</code>,
-    and in case interrupts were enabled, set the interrupt request flop in
+    the backend server, set the <code>xrdy</code> bit in the <code>csr</code>
+    and, in case interrupts were enabled, set the interrupt request flop in
     the controller.</li>
 </ul>
 <p>
@@ -235,7 +235,7 @@ The DL11 receive logic is conceptually similar. The logic of the <b>LP11</b>
 line printer interface (see 
 <a href="{{site.my.w11.blob}}/rtl/ibus/ibdr_lp11.vhd">ibdr_lp11.vhd</a>)
 and the <b>PC11</b>
-paper tape reader/puncher interface (see 
+paper tape reader/punch interface (see 
 <a href="{{site.my.w11.blob}}/rtl/ibus/ibdr_pc11.vhd">ibdr_pc11.vhd</a>)
 is analogous.
 </p>
@@ -251,11 +251,11 @@ the w11a memory involves the following steps:
   <li>the CPU writes memory and disk address and transfer size information 
     into the appropriate RK11 controller registers (<code>rkwc</code>,
     <code>rkba</code>, <code>rkda</code>).</li>
-  <li>the CPU writes the I/O function code into 'control&amp;status' register
+  <li>the CPU writes the I/O function code into the 'control&amp;status' register
     <code>rkcs</code> and sets the <code>GO</code> bit to start the
     operation.</li>
   <li>the setting of the <code>GO</code> bit will cause an <code>RB_LAM</code>
-    and as described above the sending of an <code>ATTN</code> symbol to the
+    and, as described above, the sending of an <code>ATTN</code> symbol to the
     backend server.</li>
   <li>the device handling routine in the backend server (see
     <a href="{{site.my.w11.blob}}/tools/src/librw11/Rw11CntlRK11.cpp">Rw11CntlRK11.cpp</a>)
@@ -271,11 +271,11 @@ the w11a memory involves the following steps:
     controller.</li>
 </ul>
 <p>
-Even though conceptually straightforward, the devil is in the details.
+Even though this is conceptually straightforward, the devil is in the details.
 Some of the device logic must be done in hardware to guarantee the timing 
 behavior expected by the original drivers. The 'remote' semantics of
 some registers is therefore sometimes not just the read/write mirror image
-of the 'local' semantics, like as the DL11 case, but quite different.
+of the 'local' semantics, as in the DL11 case, but quite different.
 For example, in the RK11 controller, a write to the maintenance register
 <code>rkmr</code> is essentially a noop when done from the CPU but used
 for all kinds of control functions when done via rbus.
@@ -289,14 +289,13 @@ The only vendor-specific constructs are the I/O buffers and the memories,
 both encapsulated in
 <a href="{{site.my.w11.tree}}/rtl/vlib/memlib">memlib</a>
 and  
-<a href="{{site.my.w11.tree}}/rtl/vlib/xlib">xlib</a>
-, respectively. 
+<a href="{{site.my.w11.tree}}/rtl/vlib/xlib">xlib</a>, respectively. 
 The w11a uses distributed RAMs for the general-purpose register file
-(see <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_gr.vhd">pdp11_gr.vhd</a>)
+(see <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_gr.vhd">pdp11_gr.vhd</a>),
 the PAR/PDR register file in the MMU
 (see <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_mmu_padr.vhd">
-  pdp11_mmu_padr.vhd</a>)
-and small fifo's (see 
+  pdp11_mmu_padr.vhd</a>),
+and small FIFOs (see 
 <a href="{{site.my.w11.blob}}/rtl/vlib/memlib/fifo_1c_dram_raw.vhd">
   fifo_1c_dram_raw.vhd</a>).
 The cache implementation (see 

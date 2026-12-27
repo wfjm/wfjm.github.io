@@ -28,7 +28,7 @@ my:
 
 {% capture caption_Fig_R_2 %}
     Fig R-2: Two of four processors of the 11/74 prototype PHEANX, 
-    which was used up to the 90's for RSX builds. Earlier the
+    which was used up to the '90s for RSX builds. Earlier, the
     machine was used under the name CASTOR by DEC RSX Engineering 
     in Maynard. Picture courtesy of Dave Carroll.
 {% endcapture %}
@@ -39,11 +39,11 @@ my:
 
 <h2 id="h_stra">Strategy</h2>
 <p>
-Long-term goal is to re-create a PDP-11/70mP system.
-This up to 4 CPU 
+The long-term goal is to re-create a PDP-11/70mP system.
+This 
 <a href="https://en.wikipedia.org/wiki/Symmetric_multiprocessing">
-symmetric multiprocessor system</a> was developed in the 
-late '70s by DEC but was never marketed. See article 
+symmetric multiprocessor system</a> with up to 4 CPUs was developed in the 
+late '70s by DEC but was never marketed. See the article 
 {% include wbm-link.html 
    date="20160529061435"
    link="http://www.village.org/pdp11/faq.pages/never11s.html"
@@ -56,24 +56,24 @@ PHEANX/CASTOR. Some documentation has survived, like the preliminary DEC
 <a href="http://www.miim.com/faq/hardware/multipro.html">historical summary</a>.
 Full SMP support was added around 1980 to the RSX-11M-PLUS V2.0 
 operating system, 
-see for example the set and remove affinity system calls in the
+see, for example, the set and remove affinity system calls in the
 <a href="http://www.bitsavers.org/pdf/dec/pdp11/rsx11m_s/RSX11M_V4.1_Apr83/4_ProgramDevelopment/AA-L675A-TC_execRef_198111.pdf">
 Executive Manual</a> (STAF$ on p 5-193 and RMAF$ on p 5-128).
 </p>
 
 <p>
-The 11/70mP was based on the KB11-CM CPU which was a minimal modification of the
+The 11/70mP was based on the KB11-CM CPU, which was a minimal modification of the
 KB11-C CPU, used in the 11/70, for basic SMP support. The famous 11/74 was based
 on the KB11-EM CPU with a much larger microstore and commercial instruction
 set (CIS) support (see
 <a href="http://www.bitsavers.org/pdf/dec/pdp11/1174/Prelim_KB11-E_Diffs_Aug78.pdf">Preliminary 11/74 specification</a>).
 There are no plans in the w11 project to implement CIS, so
-the long-term goal is a modest 11/70mP and not a full glory 11/74.
+the long-term goal is a modest 11/70mP and not a full-glory 11/74.
 </p>
 
 <p>
 Worth noting in this context is that already in 1972 a 16 node SMP
-system based on PDP-11 CPU's was built by
+system based on PDP-11 CPUs was built by
 <a href="https://en.wikipedia.org/wiki/William_Wulf">W. Wulf</a> and 
 <a href="https://en.wikipedia.org/wiki/Gordon_Bell">G. Bell</a>
 at Carnegie Mellon, the <a href="https://en.wikipedia.org/wiki/C.mmp">C.mmp</a>,
@@ -90,14 +90,14 @@ for the <a href="http://doi.acm.org/10.1145/1480083.1480098">Fall JCC 1972</a>.
   <li>resolve known issues</li>
 </ul>
 
-<h2 id="h_short">Short term (in work)</h2>
+<h2 id="h_short">Short term (in progress)</h2>
 <ul>
   <li>lots of consolidation</li>
   <li><b>PiDP-11</b>: support for Oscar Vermeulen's marvelous
     <a href="https://obsolescence.wixsite.com/obsolescence/pidp-11">
       PiDP-11 front panel</a>.
     <ul>
-      <li>via a Digilent CmodC2 (CPLD) based controller PCB.
+      <li>via a Digilent Cmod C2 (CPLD) based controller PCB.
         Connects via Pmod cable to any Digilent board.</li>
       <li>via a Trenz TE0725 based PCB.
         Fully integrated solution.</li>
@@ -107,7 +107,7 @@ for the <a href="http://doi.acm.org/10.1145/1480083.1480098">Fall JCC 1972</a>.
 
 <h2 id="h_mid">Mid term</h2>
 <ul>
-  <li><b>DEUNA</b>: add loopback, chaining etc; support OS beyond 211bsd</li>
+  <li><b>DEUNA</b>: add loopback, chaining, etc.; support OS beyond 211bsd</li>
   <li><b>DZ11</b>: add full modem support</li>
 </ul>
 
@@ -117,11 +117,11 @@ for the <a href="http://doi.acm.org/10.1145/1480083.1480098">Fall JCC 1972</a>.
     The FPP will be <b>asynchronous</b>, with a more efficient coupling
     than in the original KB11-C CPU plus FP11-C FPP combination.</li>
   <li><b>new cache system</b>: now <b>write-back</b>, wider cache lines,
-    suitable to build an  <b>11/70MP multiprocessor system</b>. 
-    In contrast to the original 11/70MP a state-of-the-art 
+    suitable for building an <b>11/70mP multiprocessor system</b>. 
+    In contrast to the original 11/70mP, a state-of-the-art 
     <b>cache coherence</b> will be implemented.</li>
   <li><b>configurable CPU</b>: make CPU features build-time configurable,
-    for example to generate stripped down w11a versions optimized as an 
+    for example to generate stripped-down w11a versions optimized as an 
     <b>embedded</b> console and IO processor in larger systems.</li>
   <li><b>stand-alone system</b>: a system with an additional w11a CPU
     acting as CIOP (console and IO processor) which can be operated 
@@ -131,7 +131,7 @@ for the <a href="http://doi.acm.org/10.1145/1480083.1480098">Fall JCC 1972</a>.
 </ul>
 
 <h2 id="h_maybe">Maybe term</h2>
-Nice ideas, maybe they are realized, maybe not
+Nice ideas; maybe they will be realized, maybe not
 <ul>
   <li><b>TOY clock</b>: the time-of-year clock was never part of an 11/70
     system, but it is very convenient to have.</li>    
@@ -161,14 +161,14 @@ boards are:
   <li><a href="https://shop.trenz-electronic.de/de/TE0725-03-35-2C-Xilinx-Artix-7-2x50-Pin-FPGA-Modul-mit-XC7A35T-2CSG324C">
       Trenz TE0725-03-35</a>:
     low cost, w11a with full 4 MB (from 8 MB onboard HyperRAM).
-    Very attractive for integration with PiDP-11 front panel.
+    Very attractive for integration with the PiDP-11 front panel.
   </li>
   <li>Both can be easily combined with a
 <a href="https://shop.trenz-electronic.de/en/Products/Trenz-Electronic/Open-Hardware/Xmod-FTDI-JTAG-Adapter/">TE0790 Xmod FTDI JTAG Adapter</a>
 which provides JTAG via USB and a fast USB UART as found on current
 Digilent boards.
   </li>
-  <li><a href="https://numato.com/product/skoll-xilinx-kintex-7-usb-ready-to-go-fpga-module/">Numato skoll board</a>:
+  <li><a href="https://numato.com/product/skoll-xilinx-kintex-7-usb-ready-to-go-fpga-module/">Numato Skoll board</a>:
     Kintex-7 FPGA XC7K70T, still affordable, high speed, expect 50% higher
     clock rates.
 </ul>
@@ -196,7 +196,7 @@ Digilent boards.
     <tr>
       <td class="va-top ha-center">V0.90</td>
       <td class="va-top ha-center">t.b.d.</td>
-      <td class="va-top">resolve cpu issues; add FPP, CPU complete</td>
+      <td class="va-top">resolve CPU issues; add FPP, CPU complete</td>
     </tr>
     <!-- v1.0 -->
     <tr>
@@ -208,7 +208,7 @@ Digilent boards.
     <tr>
       <td class="va-top ha-center">V1.10</td>
       <td class="va-top ha-center">t.b.d.</td>
-      <td class="va-top">move ISE designs into legancy branch; VHDL-2008 code base</td>
+      <td class="va-top">move ISE designs into legacy branch; VHDL-2008 code base</td>
     </tr>
     <!-- v1.2 -->
     <tr>

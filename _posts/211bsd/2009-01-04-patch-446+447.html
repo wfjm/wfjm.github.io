@@ -11,8 +11,8 @@ my:
 
 <p>
 Over the past 2 years several bug fixes for 2.11BSD accumulated, and over
-xmas break I finally found the time to communicate them to Steven Schultz.
-Steven was so kind to package them into two new patch files
+the Christmas break I finally found the time to communicate them to Steven
+Schultz. Steven was so kind as to package them into two new patch files
 </p>
 <ul>
   <li><a href="{{page.my.patch_url}}/446">
@@ -30,9 +30,9 @@ Together, the patches address the following points
   <li><code>umount</code>: returned inverted exit codes (1 for success, 
     0 for failure)</li>
   <li><code>tar</code>: core dumped when a whole /usr tree was archived</li>
-  <li><code>tcsh</code>: the time buildin function printed some erroneous or 
+  <li><code>tcsh</code>: the time built-in function printed some erroneous or 
     zero statistics</li>
-  <li><code>ps</code>: core dumped when '-t' option was used with no 
+  <li><code>ps</code>: core dumped when the '-t' option was used with no 
     further argument</li>
   <li><code>apropos</code>: core dumped when 2 or more arguments were given</li>
   <li><code>vmstat</code>: wrong normalization for some fields</li>
@@ -51,8 +51,8 @@ Together, the patches address the following points
       <li>new -c option, dumping the coremap</li>
       <li>new -m option, dumping the ub_map (UNIBUS map)</li>
       <li>new -b option, dumping the buffer pool table</li>
-      <li>change -s output, gives now full table dump</li>
-      <li>adapt the info's displayed by -T</li>
+      <li>changed -s output, now gives a full table dump</li>
+      <li>adapted the info displayed by -T</li>
     </ul>
   </li>
   <li>some documentation corrections (<code>vmstat</code>, 
@@ -64,18 +64,18 @@ Note: In case you wonder, as I did, why 2.11BSD survived 20 years with a
 </p>
 <ul>
   <li>only the non-FPP <code>libkern</code> implementation was affected</li>
-  <li>the kernel simply doesn't have any unsigned long modulo's :)</li>
+  <li>the kernel simply doesn't have any unsigned long modulos :)</li>
   <li>apparently only standalone mkfs after patch 434 was compromised</li>
 </ul>
 
 <p>
-For the full story of all the above consult the header of the patch files.
+For the full story of all the above, consult the headers of the patch files.
 </p>
 
 <p>
 The patch files are available from moe.2bsd.com and ftp.wx.gd-ais.com.
-Note, that Steven changed the packaging some time ago, the patches are
-now packed in bzip'ed tarballs in groups of ten patches. So you'll have
+Note that Steven changed the packaging some time ago; the patches are
+now packed in bzipped tarballs in groups of ten patches. So you'll have
 to look into
 </p>
 <pre>
@@ -83,11 +83,11 @@ to look into
 </pre>
 
 <div class="notebox">
-  <b>2016-12-11:</b> Remove not longer accessible URL of patch archive.
+  <b>2016-12-11:</b> Removed no longer accessible URL of patch archive.
 </div>
 
 <div class="notebox">
-  For original note to 2.11BSD users see
+  For the original note to 2.11BSD users see
   {% include wbm-link.html 
   date="20141018182452"
   link="http://www.classiccmp.org/pipermail/cctech/2009-January/062011.html"

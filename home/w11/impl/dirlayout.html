@@ -40,7 +40,6 @@ my:
   - ["rtl/bplib/issi",               "  - for ISSI parts"]
   - ["rtl/bplib/micron",             "  - for Micron parts"]
   - ["rtl/bplib/mig",                "  - for Vivado MIG cores"]
-  - ["rtl/bplib/basys3",             "  - for Digilent Basys3 board"]
   - ["rtl/bplib/nexys2",             "  - for Digilent Nexys2 board"]
   - ["rtl/bplib/nexys3",             "  - for Digilent Nexys3 board"]
   - ["rtl/bplib/nexys4",             "  - for Digilent Nexys4 board"]
@@ -51,11 +50,11 @@ my:
   - ["rtl/ibus",                     "- ibus devices (UNIBUS peripherals)"]
   - ["rtl/sys_gen",                  "- top level designs"]
   - ["rtl/sys_gen/tst_mig",          "  - designs for a MIG core tester"]
-  - ["rtl/sys_gen/tst_rlink",        "  - designs for a rlink tester"]
-  - ["rtl/sys_gen/tst_rlink_cuff",   "  - designs for a rlink over FX2 tester"]
+  - ["rtl/sys_gen/tst_rlink",        "  - designs for an rlink tester"]
+  - ["rtl/sys_gen/tst_rlink_cuff",   "  - designs for an rlink over FX2 tester"]
   - ["rtl/sys_gen/tst_serloop",      "  - designs for a serial link tester"]
   - ["rtl/sys_gen/tst_snhumanio",    "  - designs for a human IO tester"]
-  - ["rtl/sys_gen/tst_sram",         "  - designs for a sram tester"]
+  - ["rtl/sys_gen/tst_sram",         "  - designs for an SRAM tester"]
   - ["rtl/sys_gen/w11a",             "  - designs for w11a SoC"]
   - ["rtl/sys_gen/w11a/arty",        "    - w11a SoC for Digilent Arty A7"]
   - ["rtl/sys_gen/w11a/arty_bram",   "    - w11a SoC for Digilent Arty A7 (BRAM only)"]
@@ -80,27 +79,27 @@ my:
   - ["rtl/vlib/xlib",                "  - Xilinx specific components"]
   - ["rtl/w11a",                     "- w11a core"]
   - ["tools",                        "helper programs"]
-  - ["tools/asm-11",                 "- pdp-11 assembler code"]
+  - ["tools/asm-11",                 "- PDP-11 assembler code"]
   - ["tools/bin",                    "- scripts and binaries"]
   - ["tools/dox",                    "- Doxygen documentation configuration"]
-  - ["tools/exptest",                "- configuration files for ostest etc"]
+  - ["tools/exptest",                "- configuration files for ostest etc."]
   - ["tools/fx2",                    "- Firmware for Cypress FX2 USB Interface"]
   - ["tools/gwstart",                "- environment for the gwstart command"]
   - ["tools/make",                   "- make includes"]
   - ["tools/man",                    "- man pages for scripts in tools/bin"]
   - ["tools/mcode",                  "- miscellaneous stand-alone codes for system tests"]
-  - ["tools/oskit",                  "- setup files for Operation System kits"]
-  - ["tools/simh",                   "- configuration files for SimH pdp11 simulator"]
+  - ["tools/oskit",                  "- setup files for operating system kits"]
+  - ["tools/simh",                   "- configuration files for SimH PDP-11 simulator"]
   - ["tools/src",                    "- C++ sources for rlink backend"]
   - ["tools/src/librlink",           "  - basic rlink interface"]
-  - ["tools/src/librlinktpp",        "  - C++ to tcl binding for rlink interface"]
+  - ["tools/src/librlinktpp",        "  - C++ to Tcl binding for rlink interface"]
   - ["tools/src/librtcltools",       "  - support classes to implement Tcl bindings"]
   - ["tools/src/librtools",          "  - general support classes and methods"]
   - ["tools/src/librutiltpp",        "  - Tcl support commands implemented in C++"]
   - ["tools/src/librw11",            "  - w11 over rlink interface"]
-  - ["tools/src/librwxxtpp",         "  - C++ to tcl binding for w11 over rlink iface"]
+  - ["tools/src/librwxxtpp",         "  - C++ to Tcl binding for w11 over rlink iface"]
   - ["tools/sys",                    "- udev rules for USB device handling"]
-  - ["tools/tbench",                 "- w11 test bench, tcl based"]
+  - ["tools/tbench",                 "- w11 test bench, Tcl based"]
   - ["tools/tcode",                  "- w11 test bench, mac based"]
   - ["tools/tcl",                    "- Tcl sources for rlink backend"]
   - ["tools/tests",                  "- test programs"]
@@ -124,7 +123,8 @@ Some conventions used throughout the project:
 </ul>
 
 <p>
-The following list gives only the key directories, inspect the project to see all:
+The following list gives only the key directories; inspect the project to see
+all:
 </p>
 <table class="dl">
   <tbody>

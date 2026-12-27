@@ -20,14 +20,14 @@ consequently <code>ssr0</code>, <code>sdr</code>, <code>sar</code>, etc.
 DEC quickly changed the wording, and already the 1973 edition of the
 <a href="{{page.my.bitsaver_url}}/handbooks/PDP-1145_Handbook_1973.pdf">
   pdp11/45 processor handbook</a>
-uses the term <i>Page</i> and emphasizes the concept of <i>virtual memory</i>
+uses the term <i>Page</i> and emphasizes the concept of <i>virtual memory</i>.
 Consequently, the registers are now named <code>pdr</code>, <code>par</code>,
 etc.
 The MMU status registers were named <code>sr0,..</code>.
 In later documentation, these registers were eventually referred to as
 <code>mmr0,..</code>.
 These name changes left their mark on the software. In 2.11BSD, the MMU
-status registers are for example still named <code>ssr</code>.
+status registers are, for example, still named <code>ssr</code>.
 </p>
 
 <p>
@@ -48,7 +48,7 @@ Quite a few commits were the result of this:
 </p>
 
 <p>
-But why did DEC change the naming in the first place ? I can only
+But why did DEC change the naming in the first place? I can only
 speculate. The MMU <i>thingies</i> have an individually configurable length,
 which is a key feature in memory segmentation systems, and is unheard of
 for memory paging systems. That might have led to the initial wording.

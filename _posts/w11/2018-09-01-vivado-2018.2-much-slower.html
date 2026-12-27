@@ -11,18 +11,18 @@ my:
 <p>
 I see much longer elapsed times for Vivado 2018.2 compared to 2017.2 on a
 Linux system.
-I use <code>Ubuntu 2016.04 LTS</code>, thus a system supported for Vivado.
-I have cross checked on a <code>Debian Wheezy</code> system, with very
-compatible trends.
+I use <code>Ubuntu 16.04 LTS</code>, thus a system supported for Vivado.
+I have cross-checked on a <code>Debian Wheezy</code> system, with very
+similar trends.
 </p><p>
-It's most pronounced for small designs, the elapsed time shown in the GUI is
+It's most pronounced for small designs; the elapsed time shown in the GUI is
 </p>
 <pre class="code">
              2017.2    2018.2
     synth_1    0:51      1:31
     impl_1     1:04      2:57
 </pre>
-so both synthesis step, as well as implementation, are much slower in 2018.2
+so both the synthesis step and the implementation are much slower in 2018.2
 than they are in 2017.2.
 
 <p>
@@ -44,7 +44,7 @@ When looking at a CPU monitor (like good old <code>xosview</code>) one
 immediately sees that for 2018.2 runs Vivado uses a lot of system state time.
 In certain phases, which last for half a minute, one sees 75% system time.
 This is not observed for 2017.2.
-Needless to say that tests were done on an otherwise idle machine, and that
+Needless to say that the tests were done on an otherwise idle machine, and that
 no significant paging was visible.
 </p>
 <p>
@@ -62,8 +62,8 @@ full synth+impl+bit runs
 It is clearly visible that <code>usr</code> time slightly increases,
 and <code>sys</code> time explodes by more than an order of magnitude.
 <p>
-Last but not least I checked in which phases Vivado 2018.2 behaves
-differently that Vivado 2017.2
+Last but not least, I checked in which phases Vivado 2018.2 behaves
+differently from Vivado 2017.2
 <pre class="code">
   --- synth step ---
     INFO: [Device 21-403] Loading part xc7a100tcsg324-1
@@ -90,7 +90,7 @@ differently that Vivado 2017.2
     INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'Vivado/2018.2/data/ip'.
       --&gt; is simply idle for quite some time
 </pre>
-From all the above the bottom line is:
+From all the above, the bottom line is:
 <ol>
   <li>it seems that a very inefficient I/O library is used</li>
   <li>it seems that Vivado waits for something when loading the IP
@@ -99,7 +99,7 @@ From all the above the bottom line is:
 
 <p>
 The effects I've seen are quite drastic, and reproducible on two Linux systems
-(one being a supported Ubuntu 2016.04 LTS).
+(one being a supported Ubuntu 16.04 LTS).
 </p>
 
 <h3>Refining the problem description (2018-09-01)</h3>
@@ -108,16 +108,16 @@ The effects I've seen are quite drastic, and reproducible on two Linux systems
 I've done a little bit more research on this issue. I've tested two designs
 </p>
 <pre class="code">
-  snhumaio     ~190 LUT;    ~160 Flops;    ~1% slice of 7a35 (Basys3)
+  snhumanio    ~190 LUT;    ~160 Flops;    ~1% slice of 7a35 (Basys3)
   w11a        ~5700 LUT;   ~2400 Flops;   ~20% slice of 7a35 (Basys3)
 </pre>
-so one 'null-design' and one small design, both for a Digilent Basys3 board on
+so one 'null design' and one small design, both for a Digilent Basys3 board, on
 two systems
 <ul>
   <li><code>sys1</code>: Ubuntu 16.04 LTS;  dual-core</li>
-  <li><code>sys2</code>: Debian 7; XEON quad-core with hyper-threading</li>
+  <li><code>sys2</code>: Debian 7; Xeon quad-core with hyper-threading</li>
 </ul>
-which both have Vivado versions from 2016.4 up to 2018.2 installed, and get as
+which both have Vivado versions from 2016.4 up to 2018.2 installed, and got these
 elapsed times for my scripted build flow (syn+imp+bit)
 <pre class="code">
                  --  snhumanio --    -----  w11a -----
@@ -131,10 +131,10 @@ elapsed times for my scripted build flow (syn+imp+bit)
       2018.1     9m30.4s  7m47.8s   14m08.9s  10m20.5s
       2018.2     8m55.2s  7m19.3s   13m47.6s  10m01.8s
 </pre>
-The snhumanio essentially measures general setup overhead, because there is
-little to compile or route.
+The snhumanio design essentially measures general setup overhead, because there
+is little to compile or route.
 <p>
-From this is apparent that
+From this it is apparent that
 <ul>
   <li><b>the main performance drop came with the 2017.2 to
       2017.3 transition</b></li>
@@ -145,14 +145,14 @@ As stated before, watching a process monitor, like <code>xosview</code>,
 shows for 2018.2
 <ul>
   <li>often extended periods of 75% system time</li>
-  <li>some times extended idle times</li>
+  <li>sometimes extended idle times</li>
 </ul>
 
 <p>
-I used <code>pipstat</code> to trace this and tried to visualize this with
-<code>gnuplot</code>. Four figures show the CPU utilization (in %) over time,
-red is system state time, green is user state time.
-Click on figure for full-size display:
+I used <code>pidstat</code> to trace this and tried to visualize this with
+<code>gnuplot</code>. The four figures show the CPU utilization (in %) over
+time; red is system state time, green is user state time.
+Click on a figure for full-size display:
 <table>
   <thead>
     <tr>
@@ -211,7 +211,7 @@ back-to-back in one session.
 </p>
 
 <h3>Vivado 2018.3 update -- now a bit better (2019-01-03)</h3>
-I've retested the cases described on 2018-09-01 with Vivado 2018.3, the
+I've retested the cases described on 2018-09-01 with Vivado 2018.3; the
 measured execution times for a syn+imp+bit build were
 
 <pre class="code">
@@ -225,10 +225,10 @@ measured execution times for a syn+imp+bit build were
 </pre>
 
 Vivado 2018.3 is a bit faster than 2018.2, but still significantly slower
-than 2017.1 or 2017.2. I've also repeated the `pipstat` traces. Vivado
-2018.3 does no longer show the excessive amount of system time seen
-in 2018.2. However, there is still hard to explain the idle time of
-several 10 seconds at the end of the bitgen phase. This was also observed
+than 2017.1 or 2017.2. I've also repeated the `pidstat` traces. Vivado
+2018.3 no longer shows the excessive amount of system time seen
+in 2018.2. However, the idle time of several tens of seconds at the end
+of the bitgen phase is still hard to explain. This was also observed
 for 2018.2, but not for 2017.1.
 
 <table>
@@ -279,7 +279,7 @@ for 2018.2, but not for 2017.1.
 
 
 <div class="notebox">
-  For original posting to
+  For the original posting to
   <a href="https://forums.xilinx.com/">Xilinx Community Forums</a>
   see
   <a href="https://forums.xilinx.com/t5/Synthesis/vivado-2018-2-much-slower-than-2017-2-at-least-for-small-designs/m-p/884858">topic 884858</a>.
@@ -294,9 +294,9 @@ for 2018.2, but not for 2017.1.
   <table><tbody>
     <tr>
       <td class="va-top">
-        <b>2018-09-27:</b> the posting earned within one month 10 Kudos,
-        made into the <code>HOT!! Kudos</code> classification, and was for
-        some time the top kudoed post in the whole Xilinx forum. See
+        <b>2018-09-27:</b> the posting earned 10 Kudos within one month,
+        made it into the <code>HOT!! Kudos</code> classification, and was for
+        some time the top kudoed post in the whole Xilinx forum. See the
         screenshot taken on 2018-09-27.
       </td>
       <td>
@@ -311,6 +311,6 @@ for 2018.2, but not for 2017.1.
 </div>
 
 <div class="notebox">
-  <b>2019-01-03:</b> Posted vivado 2018.3 update, see
+  <b>2019-01-03:</b> Posted Vivado 2018.3 update, see
   <a href="https://forums.xilinx.com/t5/Synthesis/vivado-2018-2-much-slower-than-2017-2-at-least-for-small-designs/m-p/925575#M29456">posting 925575</a>.
 </div>

@@ -11,14 +11,13 @@ The build system employed in this project is based on <b>vbom</b> or
 <i>"VHDL bill of material"</i> files which list for each VHDL source file the 
 libraries and sources for the instantiated components, the latter via their 
 vbom, and last but not least the name of the VHDL source file. All file names 
-are relative to the current directory (see for example the vbom's of
+are relative to the current directory (see for example the vboms of
 <a href="{{site.my.w11.blob}}/rtl/sys_gen/w11a/nexys4/sys_w11a_n4.vbom">
   sys_w11a_n4</a>
 and 
 <a href="{{site.my.w11.blob}}/rtl/sys_gen/w11a/nexys4/tb/tb_w11a_n4.vbom">
-  tb_w11a_n4</a>
-).
-A recursive traversal through all vbom's gives for each VHDL module all
+  tb_w11a_n4</a>).
+A recursive traversal through all vboms gives for each VHDL module all
 sources needed to compile it. The 
 <a href="{{site.my.w11.blob}}/tools/bin/vbomconv">vbomconv</a>
 script in 
@@ -34,11 +33,11 @@ does  this, and generates, depending on options,
   <li> GHDL commands for analysis, inspection and make step</li>
 </ul>
 <p>
-The Makefile's in general just contain a few definitions and includes.
+The Makefiles in general just contain a few definitions and includes.
 Master Makefiles contain pattern rules for simulation and synthesis and
 encapsulate all the <code>vbomconf</code> magic.
 A full w11a system is built from about 100 VHDL source files,
-test benches from about 120 VHDL source files. Using the vbom's a large number
+test benches from about 120 VHDL source files. Using the vboms, a large number
 of designs can be easily maintained.
 For further information see
 </p>

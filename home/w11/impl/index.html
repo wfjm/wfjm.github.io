@@ -5,8 +5,8 @@ my:
   changedate: 2023-01-13
 ---
 {% capture caption_Fig_F_1 %}
-    Fig F-1: A KB11-C processor without FPP and one Massbus interface, 
-    build around 1976 in 
+    Fig F-1: A KB11-C processor without FPP and with one Massbus interface, 
+    built around 1976 in 
     <a href="https://en.wikipedia.org/wiki/7400_series">SN74Sxx</a> 
     <a href="https://en.wikipedia.org/wiki/Schottky_transistor">Schottky</a> 
     <a href="https://en.wikipedia.org/wiki/Transistor%E2%80%93transistor_logic">
@@ -59,7 +59,7 @@ my:
     well as the rlink connection can be done via the 
     <a href="http://www.cypress.com/products/ez-usb-fx2lp">Cypress FX2</a> USB 
     controller available on the Nexys2. Alternatively, the rlink connection 
-    can be done via the RS232 port and a FTDI 
+    can be done via the RS232 port and an FTDI 
     <a href="http://www.ftdichip.com/Products/EvaluationKits/USB-Serial.htm">
     US232R-100</a> cable. {{site.my.wfjm-ccby}}
 {% endcapture %}
@@ -70,8 +70,8 @@ my:
 
 <h2 id="h_w11_core">The w11a CPU core</h2>
 <p>
-The w11a CPU core has a functionality very close to a PDP-11/70 CPU (Model
-KB11-B or KB11-C) and supports with very few exceptions everything the
+The w11a CPU core is functionally very close to a PDP-11/70 CPU (Model
+KB11-B or KB11-C) and supports, with very few exceptions, everything the
 <a href="https://en.wikipedia.org/wiki/PDP-11_architecture">
 PDP-11 architecture</a> has to offer:
 </p>
@@ -81,12 +81,12 @@ PDP-11 architecture</a> has to offer:
   <li>dual register set</li>
   <li>three processor modes: kernel, supervisor, user</li>
   <li>memory management with 18 and 22 bit addressing and 
-        separate instruction and data address space</li>
+        separate instruction and data address spaces</li>
   <li>UNIBUS mapping support (18->22 bit address translation)</li>
 </ul>
 
 <p>
-All fits today easily in a fraction of a modest size low-cost FPGA.
+Today, all this easily fits in a fraction of a modest-size low-cost FPGA.
 The original 11/70 CPU was implemented in TTL, see
 <a href="#Fig_F-1">Figure F-1</a> for comparison.
 </p>
@@ -97,7 +97,7 @@ The project goal was to create a retro-computing platform able to run the
 historical UNIX systems and other original software. The I/O system is,
 therefore, set up to have the same register model and semantics as the 
 original DEC UNIBUS peripherals. To interface this to contemporary 
-I/O hardware all I/O transactions are <b>emulated</b> by a 
+I/O hardware, all I/O transactions are <b>emulated</b> by a 
 <b>backend server</b> in the following way:
 </p>
 <ul class="bigli">
@@ -106,7 +106,7 @@ I/O hardware all I/O transactions are <b>emulated</b> by a
     similar to the DEC UNIBUS, and from the backend server via a
     'remote register interface', called <b>rri</b>. </li>
   <li>the rri communication between FPGA and backend server can be done
-    directly via bus structure named <b>rbus</b> or over any
+    directly via a bus structure named <b>rbus</b> or over any
     bi-directional byte stream connection via the <b>rlink</b>
     protocol.</li>
   <li>an attention mechanism allows the efficient detection of significant
@@ -115,27 +115,27 @@ I/O hardware all I/O transactions are <b>emulated</b> by a
     device state. DMA transfers are emulated by direct memory access
     over rbus.</li>
   <li>in the current implementation the backend server is a process running
-    on a normal Linux system. The communication is done over a <b>rlink</b>
-    over high speed USB FIFO channels.
+    on a normal Linux system. The communication is done via <b>rlink</b>
+    over high-speed USB FIFO channels.
     See <a href="#Fig_F-3">Figure F-3</a> for such a setup.</li>
 </ul>
 <p>
 Currently available is a basic set of UNIBUS peripherals which is, apart from
-    the IIST, quite similar to a full configuration of the early 80ties:
+    the IIST, quite similar to a full configuration of the early '80s:
 </p>
 <ul>
   <li><b>KW11P:</b> programmable clock</li>
   <li><b>KW11L:</b> line frequency clock</li>
   <li><b>DL11:</b> console interface</li>
-  <li><b>DZ11:</b> 8 lines serial port multiplexer</li>
+  <li><b>DZ11:</b> 8-line serial port multiplexer</li>
   <li><b>LP11:</b> line printer</li>
-  <li><b>PC11:</b> paper tape reader/puncher</li>
+  <li><b>PC11:</b> paper tape reader/punch</li>
   <li><b>DEUNA:</b> Ethernet interface</li>
   <li><b>RK11:</b> disk controller with <b>8 RK05 drives</b> 
             (2.4 MByte capacity each)</li>
   <li><b>RL11:</b> disk controller with <b>4 RL02 or RL01 drives</b> 
             (10 or 5 MByte capacity each)</li>
-  <li><b>RH70:</b> massbus adaptor with <b>4 RP or RM drives</b> (with 66 to
+  <li><b>RH70:</b> Massbus adapter with <b>4 RP or RM drives</b> (with 66 to
   504 MByte capacity each)</li>
   <li><b>TM11:</b> tape controller with <b>4 TU10 drives</b></li>
   <li><b>IIST:</b> interprocessor interrupt and sanity timer (operationally
@@ -159,7 +159,7 @@ are comprised of
         for I/O emulation</li>
 </ul>
 <p>
-Complete configurations for nine boards are currently part of the project,
+Complete configurations for nine boards are currently part of the project;
 six are FPGA verified, one is only simulation verified:
 </p>
 <pre>
@@ -223,7 +223,7 @@ All systems have the following configuration for the UNIBUS peripherals:
   RK11    disk controller         177400  220  5     rkxh    DKx:      (x=0..7)
   RH/RP   disk controller         176700  254  5     xpxa    DBx:,DRx: (x=0..3)
   TM11    tape controller         172520  224  5     mt      MTx:      (x=0..3)
-  DEUNA   ethernet interface      174510  120  5     de 0    XE0:
+  DEUNA   Ethernet interface      174510  120  5     de 0    XE0:
   DL11    console                 177560  060  4     cn 0    YL0:
   DL11    2nd console             176500  300  4     ttyl 1  YL1:
   DZ11    terminal interface      160100  310  5     tty *   YZx:      (x=0..7)

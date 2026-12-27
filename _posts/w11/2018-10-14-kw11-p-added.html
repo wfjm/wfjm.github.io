@@ -9,15 +9,15 @@ my:
 <h2>KW11-P Programmable Clock Added</h2>
 
 <p>
-The <code>w11</code> had from the very beginning a <code>KW11-L</code>
+From the very beginning, the <code>w11</code> had a <code>KW11-L</code>
 line frequency clock.
 The <code>KW11-L</code> is a mandatory device used by all operating
 systems to define the <i>system time</i>.
-And it is a very simple device, it just generates interrupts every
+And it is a very simple device; it just generates interrupts every
 20 msec (w11 uses 50 Hz line frequency, simply because I live in Europe).
 </p>
 <p>
-DEC offered for the <code>UNIBUS</code> systems a more sophisticated device,
+DEC offered a more sophisticated device for the <code>UNIBUS</code> systems,
 the <code>KW11-P</code>, which can be used as a programmable high-precision
 timer.
 The central element is a 16 bit counter, which is advanced by one of four
@@ -33,7 +33,7 @@ selectable inputs
 <p>
 The <code>KW11-P</code> can generate an interrupt when a configurable
 value of the counter is reached, or just count and be used to measure time
-with a resolution of down to 10 &micro;s.
+with a resolution down to 10 &micro;s.
 The DEC manual
 <a href="{{site.my.bitsaver.dec}}/unibus/KW11-P/DEC-11-HPWB-D_KW11P_Oct72.pdf">
   DEC-11-HPWB-D</a> describes many implementation details but lacks a
@@ -66,21 +66,21 @@ I added the <code>KW11-P</code> with three use cases in mind:
 <ul class="bigli">
   <li>as a very fast interrupt source for test benches.
     With the external event mode, it is possible to generate an interrupt
-    after a preset number of instructions. Presets of as low as 20 are
+    after a preset number of instructions. Presets as low as 20 are
     feasible. This allows writing interrupt tests which execute in a
-    few 100 instructions, very nice for fast behavioral simulations,
+    few hundred instructions, very nice for fast behavioral simulations,
     like in Section B of
     <a href="{{site.my.w11.blob}}/tools/tbench/kw11p/test_kw11p_int.tcl">
       test_kw11p_int.tcl</a>.
   </li>
   <li>as a high-resolution timer for test benches.
-    Using the 100 kHz mode allows to either measure elapsed times
-    or generate interrupts with a precision of 10 &micro;c. Very nice for
+    Using the 100 kHz mode allows either measuring elapsed times
+    or generating interrupts with a precision of 10 &micro;s. Very nice for
     tests of the I/O system.
     </li>
-  <li>and as long shot: support 2.11BSD kernel profiling.
+  <li>and as a long shot: support 2.11BSD kernel profiling.
     The 2.10BSD kernel had a very simple but very memory-effective 
-    <i>kernel profiling</i> feature, which simply histogramed the PC value 
+    <i>kernel profiling</i> feature, which simply histogrammed the PC value 
     when in kernel mode. This was never ported to 2.11BSD, but 2.10BSD code
     pieces still linger around in the 2.11BSD code base, see
     <ul class="smali">

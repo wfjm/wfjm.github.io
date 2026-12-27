@@ -46,7 +46,7 @@ my:
     desc: 211bsd_rl/README.md
     licw: BSD
     lics: BSD
-    com: very limited subset on a RL02 volume
+    com: very limited subset on an RL02 volume
 
 # 2.11BSD rpset
   - system: 2.11BSD
@@ -86,7 +86,7 @@ my:
     desc: 211bsd_tm/README.md
     licw: BSD
     lics: BSD
-    com: bootable tape for installation on a RP06 disk
+    com: bootable tape for installation on an RP06 disk
 
 # RT11 V4.0 rkset
   - system: RT11 V4.0
@@ -131,10 +131,10 @@ my:
 ---
 
 {% capture caption_Fig_S_1 %}
-    Fig S-1: Screenshot of 2.11BSD boot sequence and some commands on a w11a_s3 
-    system. The output of the two DL11 is directed in the DL0/DL1 windows. 
-    In the bottom right corner is a window with messages of the backend server
-    process visible. See also
+    Fig S-1: Screenshot of a 2.11BSD boot sequence and some commands on a
+    w11a_s3 system. The output of the two DL11s is directed to the DL0/DL1 windows. 
+    In the bottom right corner is a window with messages from the backend server
+    process. See also
     <a href="/downloads/w11/pictures/wfjm-2010-08-08-screenshot.jpg">
       hi-res jpg</a>. {{site.my.wfjm-ccby}}
 {% endcapture %}
@@ -167,7 +167,7 @@ known to boot:
       to the w11a environment without FPP !!</i>
   </li>
   <li><b>2.11 BSD UNIX</b>. Released in 1992. This end-point of historical UNIX
-    development on PDP-11's uses almost all features (22 bit addressing,
+    development on PDP-11s uses almost all features (22 bit addressing,
     separate I/D space, 3 processor modes) to squeeze a full UNIX with 
     most of the 4.3 BSD features into a 16 bit machine. A system with the 
     latest patches is needed to get the
@@ -177,7 +177,7 @@ known to boot:
     <a href="/blogs/211bsd/2009-01-04-patch-446+447.html">
       RK05 as boot device (patch 446/447)</a>
     to work.
-    Several disk sets are avaialable, see below under
+    Several disk sets are available, see below under
     <a href="#h_os_kits">OS Kits</a>.
     See <a href="#Fig_S-1">Figure S-1</a> for a
     screenshot of a 2.11BSD boot sequence on a w11a system.
@@ -191,16 +191,16 @@ for a description of the FPGA board and backend server setup as well as the
 boot procedure of these UNIX systems.
 </p>
 
-<h2 id="h_lic_unix">License Situation Unix</h2>
+<h2 id="h_lic_unix">License Situation for Unix</h2>
 
 <p>
 <a href="https://en.wikipedia.org/wiki/Ancient_UNIX">Ancient UNIX</a> 
-systems for the PDP-11 can now be freely used, see 
+systems for the PDP-11 can now be freely used, see the 
 <a href="https://www.tuhs.org/Archive/Caldera-license.pdf">
 Caldera license</a>. 
 </p>
 
-<h2 id="h_lic_dec">License Situation DEC Operating systems</h2>
+<h2 id="h_lic_dec">License Situation for DEC Operating Systems</h2>
 
 <p>
 Unfortunately, there is no hobbyist or non-commercial license available for 
@@ -219,13 +219,13 @@ of DEC operating systems on software simulators, most notably on the
 'SimH' suite. The Mentec license does not cover the usage of these historic
 systems on any 'real hardware' implementation of a PDP-11.
 <b>Usage on the w11 is not covered by the Mentec license</b>. 
-If somebody happens to have a valid license, please try and 
+If somebody happens to have a valid license, please try it and 
 <a href="mailto:{{site.email}}">send a note to the author</a>. 
 </p>
 
 <h2 id="h_os_kits">Available OS Kits</h2>
 <p>
-A number of ready-to-use operating system images are provided for usage
+A number of ready-to-use operating system images are provided for use
 on w11a or on SimH in a configuration equivalent to a w11a. Consult the
 <a href="{{site.my.w11.blob}}/doc/w11a_os_guide.md">w11a_os_guide.md</a>,
 and the README files in the
@@ -240,7 +240,7 @@ The available OS kits are
       <th class="va-top ha-center"><b>System</b></th>
       <th class="va-top ha-center"><b>Disk</b></th>
       <th class="va-top ha-center"><b>Tarball</b></th>
-      <th class="va-top ha-center"><b>Decription</b></th>
+      <th class="va-top ha-center"><b>Description</b></th>
       <th class="ha-center" colspan="2"><b>License</b></th>
       <th class="va-top ha-left"><b>Comment</b></th>
     </tr>
@@ -250,7 +250,7 @@ The available OS kits are
       <th class="ha-center"></th>
       <th class="ha-center"></th>
       <th class="ha-center"><b>w11</b></th>
-      <th class="ha-center"><b>Simh</b></th>
+      <th class="ha-center"><b>SimH</b></th>
       <th class="ha-left"></th>
     </tr>
   </thead>

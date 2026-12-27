@@ -10,18 +10,19 @@ my:
 Because the w11a microarchitecture is very similar to the original 11/70 
 processor, the KB11-C CPU, the instruction timing in clock cycles is also very
 similar.  A register-register operation takes two clock cycles, a more
-involved case like an "<code>add @r1,a(r2)</code>" for example takes 12 cycles. 
+involved case like an "<code>add @r1,a(r2)</code>", for example, takes 12
+cycles. 
 Notable exceptions are the MUL (5 instead of 22 cycles) and DIV (23
 instead of 46 cycles) instructions.
 </p>
 
 <h2 id="h_clock">Clock Rate</h2>
 <p>
-On Spartan-3,6,7 or Artix-7 classs FPGA's the w11a systems run with a
+On Spartan-3,6,7 or Artix-7 class FPGAs, the w11a systems run with a
 clock frequency of at <b>least 50 MHz</b>. Specifically:
 </p>
 <pre>
-  Familie     FPGA          Board       System        Clock    Comment
+  Family      FPGA          Board       System        Clock    Comment
    Spartan-7  xc7s50-1      Arty S7     w11a_as7      80 MHz   MMCM (Viv 2019.1)
    Artix-7    xc7a35t-1     Cmod A7     w11a_c7       80 MHz   MMCM (Viv 2019.1)
    Artix-7    xc7a35t-1l    Arty A7     w11a_arty     72 MHz   MMCM (Viv 2019.1)
@@ -36,20 +37,20 @@ clock frequency of at <b>least 50 MHz</b>. Specifically:
 <h2 id="h_performance">Expected Performance</h2>
 
 <p>
-<b>Compared to KB11-C CPU</b>: The KB11-C CPU had a 150 ns micro cycle time. 
+<b>Compared to KB11-C CPU</b>: The KB11-C CPU had a 150 ns microcycle time. 
 Both the w11a and the 11/70 have a cache, which greatly reduces the impact
-of memory latencies. So one expects that the w11a is about a factor 
+of memory latencies. So one expects that the w11a is about a factor of 
 50/6.7 or 7.5 faster than the original PDP-11/70.
 </p>
 
 <p>
 <b>Compared to J11 CPU</b>: This later ASIC implementation of the 11/70 ran
-with up to 20 MHz clock rate. It needed 4 clocks per microcycle, resulting 
-in a 200 ns micro cycle time. However, the J11 had a significantly improved
+at a clock rate of up to 20 MHz. It needed 4 clocks per microcycle, resulting 
+in a 200 ns microcycle time. However, the J11 had a significantly improved
 microarchitecture yielding up to a factor of two better 
 <a href="https://en.wikipedia.org/wiki/Cycles_per_instruction">cpi</a> 
 (cycles-per-instruction) value. So one expects that the w11a is at least
-a factor (50/20)*(4/1)*(1/2) or 5 faster than the fastest J11 based system,
+a factor of (50/20)*(4/1)*(1/2) or 5 faster than the fastest J11 based system,
 the PDP-11/93.
 </p>
 
@@ -66,12 +67,12 @@ benchmark codes taken from the
    text="'BYTE UNIX Benchmark'" %}
 were used to compare the w11a with 
 <i>real</i> PDP-11's and other processors. The w11a values were determined
-for both boards, the comparison values obtained from 
+for both boards; the comparison values were obtained from 
 <a href="http://www.vaxcluster.de/mambo/index.php?option=displaypage&amp;Itemid=106&amp;op=incl&amp;SubMenu=">Michael
   Schneider's benchmark collection</a>:
 </p>
 <pre>
-  Type             OS        CPU/cache  (Mhz)   Dhry2   Hanoi   Dhry Hanoi  Dhry
+  Type             OS        CPU/cache  (MHz)   Dhry2   Hanoi   Dhry Hanoi  Dhry
                                                 [lps]   [lps]   /MHz  /MHz  /Han
 
   w11a_s3 V0.5     BSD 2.11  w11a   8k   (50)   11510   160.8    230   3.2  71.6
@@ -94,19 +95,19 @@ for both boards, the comparison values obtained from
 
 <p>
 Note that the J11 system is listed with an effective microcycle rate of 
-4.5 MHz rather the chip clock rate of 18 MHz. This is also consistent with
+4.5 MHz rather than the chip clock rate of 18 MHz. This is also consistent with
 <a href="http://simh.trailing-edge.com/semi/j11.html">
   Bob Supnik's notes on the J11</a> 
 where the J11 is classified as '4.5 MHz'. This gives a more meaningful
 value for the Dhry/MHz or 'Dhrystone per MHz' column. For a fair comparison,
 it is also important to remark that the PDP-11/53+ systems didn't have a 
-cache and were therefore about a factor 2.3 slower than a PDP-11/93 with cache
+cache and were therefore about a factor of 2.3 slower than a PDP-11/93 with cache
 (see 
 {% include wbm-link.html 
    date="20160618161420"
    link="http://www.village.org/pdp11/faq.pages/prfmnc.html"
-   text="comparison" %}
-, explaining the large factor between the w11a_s3 and the 11/53 
+   text="comparison" %}),
+explaining the large factor between the w11a_s3 and the 11/53 
 benchmark results.
 </p>
 
@@ -120,9 +121,9 @@ In both cases a Kubuntu 10.4 system with an Intel Core2 Duo
   date="20190102132252"
   link="http://ark.intel.com/products/33910"
   text="E8400" %}
-CPU was used, 
+CPU was used, and 
 <a href="https://www.kernel.org/pub/linux/utils/kernel/cpufreq/cpufreq-set.html">
-cpufreg</a> was fixed to 3 GHz.
+cpufreq</a> was fixed to 3 GHz.
 </p>
 <pre>
   System       Platform              (MHz)  Dhry2    Hanoi  syscall  syscall  syscall
@@ -135,7 +136,7 @@ cpufreg</a> was fixed to 3 GHz.
 
   2.11BSD      SimH on Intel E8400   (--)   17174    250.0    10713    42.9    0.623
   2.11BSD      SimH on Rasp Pi 2 B   (--)    4477     63.3     2651    41.9    0.592
-  2.11BSD      SimH on Rasp Pi 3 b   (--)    7294    104.5     4217    41.3    0.578
+  2.11BSD      SimH on Rasp Pi 3 B   (--)    7294    104.5     4217    41.3    0.578
 
   Ubuntu 10.4  Intel E8400         (3000)   10785k    74.1k    1020k   13.8    0.095
 </pre>
@@ -146,13 +147,13 @@ Some observations are:
 <ul>
   <li>The Nexys2 and Nexys3 boards have a significantly larger main memory 
       latency than the S3BOARD. Because Dhry2 and Hanoi run almost completely 
-      in cache and do rarely writes they execute with equal speed. syscall is 
+      in cache and rarely do writes, they execute at equal speed. syscall is 
       more sensitive to memory latencies, either due to more cache misses or 
-      delays from  write-thru's.</li>
+      delays from write-thrus.</li>
   <li>The simulated PDP-11 on a vintage 2009 3 GHz PC is about as fast as the
       current FPGA implementation on an Artix-7. However, there is certainly
-      room for improvement on the FPGA side, either with faster devices (e.g. a 
-      Kintext-7 instead of an Artix-7) and/or an improved microarchitecture
+      room for improvement on the FPGA side, with faster devices (e.g. a 
+      Kintex-7 instead of an Artix-7) and/or an improved microarchitecture
       (like J11 or even better).</li>
   <li>Comparing the arithmetic benchmarks (Dhry2 and Hanoi) with the 'syscall'
       benchmark on SimH-simulated 2.11BSD and native Linux suggests that the

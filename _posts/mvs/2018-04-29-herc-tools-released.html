@@ -20,19 +20,19 @@ in release 1.0.
 <ul>
   <li><a href="{{site.my.mvs_ht.blob}}/doc/hercjis.md">hercjis</a> -
     batch job preprocessor and submission tool, supports
-    variable substitution and file inclusion and allows to build jobs on the
+    variable substitution and file inclusion and allows building jobs on the
     fly from modular building blocks. Can submit directly to a
     <code>sockdev</code> reader
     or write the created JCL to a file.</li>
   <li><a href="{{site.my.mvs_ht.blob}}/doc/hercjos.md">hercjos</a> -
     yet another <code>sockdev</code> printer.</li>
   <li><a href="{{site.my.mvs_ht.blob}}/doc/hercjsu.md">hercjsu</a> -
-    analyses batch job output files and generates compact summaries. Very
+    analyzes batch job output files and generates compact summaries. Very
     helpful when a larger number of job outputs have to be
     checked.</li>
 </ul>
 
-<code>hercjis</code> should work with all OS running on Hercules.
+<code>hercjis</code> should work with any OS running on Hercules.
 <code>hercjos</code> and <code>hercjsu</code> handle, at this point, only
 output from <code>MVS 3.8J</code> systems with the <code>JES2</code>
 configuration distributed with the Turnkey Systems,
@@ -46,7 +46,7 @@ configuration distributed with the Turnkey Systems,
 The tools were initially developed in the context of the
 <a href="{{site.my.mvs_lt.top}}">wfjm/mvs38j-langtest</a> and
 <a href="{{site.my.mvs_sp.top}}">wfjm/s370-perf</a>
-GitHub projects which now include <code>herc-tools</code> as
+GitHub projects, which now include <code>herc-tools</code> as a
 <a href="https://git-scm.com/book/en/v2/Git-Tools-Submodules">submodule</a>.
 </p>
 
@@ -61,7 +61,7 @@ fly from building blocks, and after a few design iterations,
 Both <code>mvs38j-langtest</code> and <code>s370-perf</code> involve a large
 number of jobs. Checking them manually quickly gets boring,
 so <code>hercjsu</code> was developed to quickly analyze the job output,
-check for aborted steps, and to create compact summaries.
+check for aborted steps, and create compact summaries.
 </p>
 
 <p>
@@ -69,7 +69,7 @@ I hope these tools are also useful for other applications.
 </p>
 
 <div class="notebox">
-  For original posting to
+  For the original posting to
   <a href="https://groups.yahoo.com/neo/groups/hercules-390/info">
     Yahoo! Group - Hercules-390</a>
   see

@@ -6,7 +6,7 @@ my:
 ---
 
 <p>
-I stumbled some time ago on a page about
+Some time ago, I stumbled on a page about
 <a href="https://en.wikipedia.org/wiki/Hercules_(emulator)">Hercules</a>
 instruction timing, didn't bookmark it properly, and failed to find it again.
 </p>
@@ -22,15 +22,15 @@ I'm fully aware of
 </ul>
 
 <p>
-Despite all these provisos I wrote a small synthetic benchmark to
+Despite all these provisos, I wrote a small synthetic benchmark to
 determine the 370 instruction timing. It covers most non-privileged
 instructions in a total of 124 individual tests. The assembler source
-and a result file are uploaded to Yahoo! Group turnkey-mvs under
+and a result file are uploaded to the Yahoo! Group turnkey-mvs as
 <code>perf_asm.zip</code>.
 </p>
 
 <p>
-The job <code>perf_asm.jcl</code> runs about 2 minutes on a modern x86 CPU.
+The job <code>perf_asm.jcl</code> runs for about 2 minutes on a modern x86 CPU.
 I've executed the job on a
 {% include wbm-link.html
   date="20230323192244"
@@ -39,27 +39,27 @@ I've executed the job on a
 under Linux.
 So the results reflect the performance of the
 Hercules
-version bundles with Juergen Winkelmann's TK4- distribution.
+version bundled with Juergen Winkelmann's TK4- distribution.
 </p>
 
 <p>
-The results files <code>perf_asm.txt</code> list the test tag name 'Tnnn',
+The results file <code>perf_asm.txt</code> lists the test tag name 'Tnnn' and
 a short description of the instruction tested.
 </p>
 <ul>
   <li>The column <code>med</code> gives the time in ns per instruction.</li>
   <li>The column <code>n-rr</code> gives the time normalized to "T100 : LR R,R",
     the fastest simple register-register instruction.</li>
-  <li>The column <code>n-rx</code> gives the time normalized to "T102 : L R,m"
+  <li>The column <code>n-rx</code> gives the time normalized to "T102 : L R,m",
     which is a typical fast instruction with a single memory access.</li>
 </ul>
 
 <p>
 The timing is actually measured with <code>STCK</code>, which is a 'time of day'
-clock, The tests were done on an otherwise idle MVS system, and on an
+clock. The tests were done on an otherwise idle MVS system, and on an
 otherwise idle host system. The job <code>perf_asm.jcl</code> was executed
-29 times, the value shown in column 'med' are the median values of these 29
-runs to have an estimate robust against outliers.
+29 times; the values shown in column 'med' are the median values of these 29
+runs, to have an estimate robust against outliers.
 </p>
 
 <p>
@@ -68,9 +68,9 @@ few surprises (at least for me).
 </p>
 
 <p>
-I consider this <b>V0.1</b> of this code, it needs further refinement and
+I consider this <b>V0.1</b> of this code; it needs further refinement and
 cross-checking. I'd very much appreciate
-<p>
+</p>
 <ul>
   <li>any comment on the test code itself</li>
   <li>any comment on the results</li>
@@ -79,12 +79,12 @@ cross-checking. I'd very much appreciate
 
 <div class="notebox">
   <b>2018-01-06:</b> The code was renamed to <code>s370-perf</code> and is now
-  the central element of a a separate GitHub project
+  the central element of a separate GitHub project
   <a href="{{site.my.mvs_sp.top}}">wfjm/s370-perf</a>.
 </div>
 
 <div class="notebox">
-  For original posting to
+  For the original posting to
   <a href="https://groups.yahoo.com/neo/groups/turnkey-mvs/info">
     Yahoo! Group - turnkey-MVS</a>
   see

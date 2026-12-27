@@ -15,9 +15,9 @@ my:
 Using 2.11BSD Version 447 I found that a <i>'here document'</i> in
 <code>tcsh</code> leads to a kernel panic.
 It's absolutely reproducible on my system, both
-when runnig it on my FPGA PDP-11
+when running it on my FPGA PDP-11
 <a href="https://wfjm.github.io/home/w11/">w11a</a>
-or in <code>simh</code>. Just doing
+and in <code>simh</code>. Just doing
 </p>
 <pre class="code">
 tcsh
@@ -33,7 +33,7 @@ trap type 0
 panic: trap
 syncing disks... done
 </pre>
-looking at the crash dump gives
+Looking at the crash dump gives
 <pre class="code">
 cd /etc/crash
 ./why 4
@@ -44,13 +44,13 @@ cd /etc/crash
   0147516: _psignal(0101520,0160750) from ~trap+0364
   0147554: ~trap() from call+040
 </pre>
-so the crash is in <code>psignal</code>, which is afaik the kernel internal
+so the crash is in <code>psignal</code>, which is, AFAIK, the kernel-internal
 mechanism to dispatch signals.
 
 <h3>Refining the problem description (2017-06-08)</h3>
 
 <i>'here documents'</i> are available and work fine in <code>sh</code> and
-<code>csh</code>. And are in fact used, examples
+<code>csh</code>. They are in fact used, for example
 <pre class="code">
 /usr/adm/daily     (a /bin/sh script)
   su uucp &lt;&lt; EOF
@@ -65,7 +65,7 @@ mechanism to dispatch signals.
 </pre>
 
 <p>
-211bsd uses split I/D space and uses all 64 kB I space for code.
+211bsd uses split I/D space and uses all 64 kB of I space for code.
 The top 8 kB are in fact  the overlay area, and the crash happened
 in overlay 4 (as indicated by ov 4). With a simple
 </p>
@@ -82,10 +82,10 @@ So the PC address is fine and not the problem. For <code>psignal</code> look at
 <pre>
    <a href="{{site.my.ouxr.url_211bsd}}/usr/src/sys/sys/kern_sig.c.html#s:_psignal">{{site.my.ouxr.url_211bsd}}/usr/src/sys/sys/kern_sig.c.html#s:_psignal</a>
 </pre>
-the crash must be one of the first lines. <code>psignal</code> is an internal
+the crash must be in one of the first lines. <code>psignal</code> is an internal
 kernel function, called from
 <pre>
-   <a href=" {{site.my.ouxr.url_211bsd}}/usr/src/sys/sys/kern_sig.c.html#xref:s:_psignal">{{site.my.ouxr.url_211bsd}}/usr/src/sys/sys/kern_sig.c.html#xref:s:_psignal</a>
+   <a href="{{site.my.ouxr.url_211bsd}}/usr/src/sys/sys/kern_sig.c.html#xref:s:_psignal">{{site.my.ouxr.url_211bsd}}/usr/src/sys/sys/kern_sig.c.html#xref:s:_psignal</a>
 </pre>
 and has nothing to do with the <code>libc</code> function <code>psignal</code>,
 see the man page
@@ -107,12 +107,12 @@ Two remarks by Johnny Billquist on
 <a href="{{page.my.tuhs_base}}/2017-June/011656.html">June 7th</a>
 and
 <a href="{{page.my.tuhs_base}}/2017-June/011698.html">June 9th</a>
-were very helpful, the essential hint was Johnny's observation that on
+were very helpful; the essential hint was Johnny's observation that on
 his system he gets an <i>"Illegal instruction - core dumped"</i>
 and no kernel panic.
 
 <p>
-I'm using a self-build PDP 11/70 on an FPGA, see
+I'm using a self-built PDP-11/70 on an FPGA, see
 <a href="{{site.my.w11.top}}">GitHub w11 project</a>
 and
 <a href="https://wfjm.github.io/home/w11/">w11 home page</a>,
@@ -123,11 +123,11 @@ FPSIM   YES      # floating-point simulator
 </pre>
 
 <p>
-In a kernel with <code>FPSIM</code> activated the trap handler
+In a kernel with <code>FPSIM</code> activated, the trap handler
 <code>trap()</code>, see
 <a href="{{site.my.ouxr.url_211bsd}}/usr/src/sys/pdp/trap.c.html">trap.c.html</a>,
-calls for each user mode illegal instruction trap <code>fpsim()</code>. In case
-it was a floating-point instruction <code>fpsim()</code> emulates it, returns 0,
+calls <code>fpsim()</code> for each user mode illegal instruction trap. In case
+it was a floating-point instruction, <code>fpsim()</code> emulates it, returns 0,
 and <code>trap()</code> simply returns. If not, <code>fpsim()</code> returns
 the abort signal type, and <code>trap()</code> calls <code>psignal()</code>
 with this signal type, which in general will terminate the offending process.
@@ -146,7 +146,7 @@ The constant <code>SIGILL</code> is defined in <code>assym.h</code> as
 <pre class="code">
 #define SIGILL 4.
 </pre>
-Thus after substitution the mov instruction is
+Thus, after substitution, the mov instruction is
 <pre class="code">
       mov     $4..,r0
 </pre>
@@ -156,7 +156,7 @@ with <b>*two dots* !!!</b> The <code>as</code> assembler generates from this
 </pre>
 
 <p>
-So <code>r0</code> will contain a invalid signal number, which is returned
+So <code>r0</code> will contain an invalid signal number, which is returned
 by <code>fpsim()</code> to <code>trap()</code>.
 This signal number is passed to <code>psignal()</code>, which starts with
 </p>
@@ -165,16 +165,16 @@ This signal number is passed to <code>psignal()</code>, which starts with
       prop = sigprop[sig];
 </pre>
 The access to <code>sigprop[sig]</code> results in an address in IO space,
-causes a UNIBUS timeout, and in consequence the kernel panic.
+causes a UNIBUS timeout, and, in consequence, the kernel panic.
 
 <p>
 After fixing the "$SIGILL." to "$SIGILL"  (removing the extraneous '.') and
-three similar cases the kernel doesn't panic anymore, <code>tcsh</code> crashed with an
-illegal instruction trap.
+three similar cases, the kernel doesn't panic anymore, but <code>tcsh</code>
+crashes with an illegal instruction trap.
 </p>
 <p>
-Remains the question of why <code>tcsh</code> runs onto an illegal instruction.
-Getting now a tcsh core dump <code>adb</code> gives the answer
+The question remains why <code>tcsh</code> runs into an illegal instruction.
+Now that there is a tcsh core dump, <code>adb</code> gives the answer
 </p>
 <pre class="code">
 adb tcsh tcsh.core
@@ -192,7 +192,7 @@ calls <code>rscan()</code>, which is in <code>OV6</code> with
       rscan(Dv, Dtestq);
 </pre>
 where <code>Dtestq</code> is a function pointer to <code>Dtestq()</code>,
-which is as <code>heredoc()</code> in <code>OV1</code>.
+which is, like <code>heredoc()</code>, in <code>OV1</code>.
 <code>rscan()</code>, which has the signature
 <pre class="code">
 rscan(t, f)
@@ -211,8 +211,8 @@ The problem is that
   <li><code>heredoc()</code> and <code>Dtestq()</code> are in
     <code>OV1</code></li>
   <li>that's why in the end <code>~Dtestq</code> is using a function pointer,
-    like for all overlay internal function invocations</li>
-  <li><code>rscan()</code> is in <code>OV6</code>, when it's called,
+    as for all overlay-internal function invocations</li>
+  <li><code>rscan()</code> is in <code>OV6</code>; when it's called,
     the overlay is switched <code>OV1</code> -> <code>OV6</code></li>
   <li>this invalidates the function pointer, which points to some random
      code location, which happens to hold '000045', causing a trap.</li>
@@ -230,12 +230,12 @@ overlay. The generated code for <code>rscan(Dv, Dtestq)</code> is
 ~heredoc+0242:  jsr     pc,*$_rscan
 </pre>
 Since <code>rscan()</code> is very small and only used by
-<code>heredoc()</code> I simply moved the code of <code>rscan()</code>
+<code>heredoc()</code>, I simply moved the code of <code>rscan()</code>
 from <code>sh.glob.c</code> (<code>OV6</code>) to <code>sh.dol.c</code>
-where also <code>heredoc()</code> and <code>Dtestq()</code> is defined.
+where <code>heredoc()</code> and <code>Dtestq()</code> are also defined.
 
 <p>
-After that <code>tcsh</code> works fine with here documents
+After that, <code>tcsh</code> works fine with here documents
 </p>
 <pre class="code">
 ./tcsh
@@ -255,52 +255,52 @@ cat x.x
 Bottom line
 </p>
 <ul>
-  <li><code>fpsim</code> was broken all the time</li>
-  <li><code>tcsh</code> was broken all the time</li>
+  <li><code>fpsim</code> was broken all along</li>
+  <li><code>tcsh</code> was broken all along</li>
 </ul>
 
 <p>
 I'll convert this into proper patches and send them to Steven, but this will
-take some time because I've to tidy up my system to be again in the
-position to provide proper and clean patch sets.
+take some time because I have to tidy up my system to be in a
+position again to provide proper and clean patch sets.
 </p>
 
 P.S.: debugging the kernel issue was quite easy because the w11a CPU has
-three essential <i>build into the CPU</i> debug tools:
+three essential debug tools <i>built into the CPU</i>:
 <ul>
   <li>a <i>CPU monitor</i>, which records 144 bits of processor state for the
     last 256 instructions or vector fetches, see
-    <a href="{{site.my.w11.blob}}/rtl/w11a//pdp11_dmcmon.vhd">
+    <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_dmcmon.vhd">
       pdp11_dmcmon.vhd</a>.</li>
-  <li>a <i>breakpoint unit</i> that allows to set instruction or data
+  <li>a <i>breakpoint unit</i> that allows setting instruction or data
     breakpoints, see
-    <a href="{{site.my.w11.blob}}/rtl/w11a//pdp11_dmhbpt.vhd">
+    <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_dmhbpt.vhd">
       pdp11_dmhbpt.vhd</a>.</li>
   <li>an <i>ibus monitor</i> which records the last 512 ibus
     transactions, see
     <a href="{{site.my.w11.blob}}/rtl/ibus/ibd_ibmon.vhd">
       ibd_ibmon.vhd</a>.</li>
 </ul>
-After setting a breakpoint on the trap 004/010 handler an inspection of the
+After setting a breakpoint on the trap 004/010 handler, an inspection of the
 instruction trace gave the essential information. Below is a very condensed
 and annotated excerpt
 <pre class="code">
   nc ....pc cprptnzvc ..dsrc ..ddst ..dres      vmaddr vmdata
 #
-# the "(*f) (*p++)" in tcsh, running onto an illegal instruction
+# the "(*f) (*p++)" in tcsh, running into an illegal instruction
 #
   15 145210 uu00-.... 000105 173052 000105 w  d 173052 000105 mov r0,(sp)
   25 145212 uu00-.... 173050 174434 174434 w  d 173050 145216 jsr pc, at n(r5)
   19 174434 uu00-.... 000010 173064 000010 r  i 174434 000045 ?000045?
    1 174434 uu00-.... 000012 173064 000012 r  d 000010 000045 !VFETCH 010 RIT
 #
-# the "mov $SIGILL.,r0" in fpsim(), load 160750 instead of 000004
+# the "mov $SIGILL.,r0" in fpsim(), loads 160750 instead of 000004
 #
   17 160744 ku00-n..c 160750 000045 160750 r  i 160746 160750 mov #n,r0
   14 160750 ku00-n..c 160752 160750 160732 r  i 160750 000770 br .-14
 #
 # the "sigprop[sig]" access in psignal(), which accesses 174036
-# which leads to a external bus (or UNIBUS) time out and IIT trap
+# which leads to an external bus (or UNIBUS) timeout and IIT trap
 #
   23 161314 ku00-.z.. 000000 147500 000000 w  d 147500 000000 mov r1,n(r5)
    9 161320 ku00-.z.. 174036 000000 000000 Ebto 174036 013066 movb n(r3),r0
@@ -308,13 +308,13 @@ and annotated excerpt
 </pre>
 
 <div class="notebox">
-  For original thread on
+  For the original thread on
   <a href="{{page.my.tuhs_base}}/">TUHS</a> see
   <a href="{{page.my.tuhs_base}}/2017-June/011650.html">posting 011650</a>
   and follow the <i>Next message</i> links.
 </div>
 
-Here for reference the three patches
+Here are, for reference, the three patches
 
 <pre class="code">
 cd /usr/src/sys/pdp
@@ -378,9 +378,9 @@ diff sh.glob.c.orig sh.glob.c
 &lt; void
 </pre>
 
-<h3>BSD2.11 patch 453 (2019-10-15)</h3>
-The corrections finally made it into the BSD2.11 patch 453 released by
-Steven Schultz in 2019-10-15
+<h3>2.11BSD patch 453 (2019-10-15)</h3>
+The corrections finally made it into the 2.11BSD patch 453 released by
+Steven Schultz on 2019-10-15
 <pre class="code">
   Subject: fp simulator kernel crash, tcsh here doc crash, welcome y2k bug
   Index: src/sys/pdp/mch_fpsim.s, src/bin/tcsh/(sh.glob.c,sh.dol.c,sh.decls.h),
