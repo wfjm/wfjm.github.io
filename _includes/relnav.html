@@ -7,22 +7,22 @@
 {% endcomment %}
 
 {% unless page.path == "index.html" %}
-  <a href="/">
-    <i class="fa fa-home abutton"></i></a>
+  <a href="/" title="Home" aria-label="Home">
+    <i class="fa fa-home abutton" aria-hidden="true"></i></a>
 {% endunless %}
 {% if include.up %}
-  <a href="{{include.up}}">
-    <i class="fa fa-arrow-up abutton"></i></a>
+  <a href="{{include.up}}" title="Up" aria-label="Up">
+    <i class="fa fa-arrow-up abutton" aria-hidden="true"></i></a>
 {% endif %}
 {% if include.down %}
-  <a href="{{include.down}}">
-    <i class="fa fa-arrow-down abutton"></i></a>
+  <a href="{{include.down}}" title="Down" aria-label="Down">
+    <i class="fa fa-arrow-down abutton" aria-hidden="true"></i></a>
 {% endif %}
 {% if include.prev %}
-  <a href="{{include.prev}}">
-    <i class="fa fa-arrow-left abutton"></i></a>
+  <a href="{{include.prev}}" title="Previous" aria-label="Previous">
+    <i class="fa fa-arrow-left abutton" aria-hidden="true"></i></a>
 {% endif %}
 {% if include.next %}
-  <a href="{{include.next}}">
-    <i class="fa fa-arrow-right abutton"></i></a>
+  <a href="{{include.next}}" title="Next" aria-label="Next">
+    <i class="fa fa-arrow-right abutton" aria-hidden="true"></i></a>
 {% endif %}
