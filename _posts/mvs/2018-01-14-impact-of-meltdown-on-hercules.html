@@ -32,7 +32,10 @@ instruction time benchmark, now available as GitHub project
 I ran the benchmark, under <code>MVS 3.8J</code> with
 <a href="https://en.wikipedia.org/wiki/Hercules_(emulator)">Hercules</a>
 as included in
-<a href="http://wotho.ethz.ch/tk4-/">tk4-</a>,
+{% include wbm-link.html
+  date="20230323192244"
+  link="http://wotho.ethz.ch/tk4-/"
+  text="tk4-" %},
 in a dual CPU configuration (<code>NUMCPU=2 MAXCPU=2</code>) before and after
 the updates fighting Spectre/Meltdown were installed.
 The <code>CS</code>, <code>CDS</code>, and <code>TS</code> tests in the

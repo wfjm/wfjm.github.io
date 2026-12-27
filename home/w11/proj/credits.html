@@ -39,12 +39,22 @@ Other important factors were
     and <a href="http://minnie.tuhs.org/PUPS/"><b>pups</b></a> archives of 
     historical UNIX systems.</li>
   <li><b>Jiri Gaisler</b>s VHDL design approach (see 
-    <a href="http://www.gaisler.com/doc/vhdl2proc.pdf">paper</a> and 
-    <a href="http://www.gaisler.com/doc/structdes.pdf">presentation</a>).
+    {% include wbm-link.html
+      date="20241211170834"
+      link="http://www.gaisler.com/doc/vhdl2proc.pdf"
+      text="paper" %}
+    and 
+    {% include wbm-link.html
+      date="20241112182442"
+      link="http://www.gaisler.com/doc/structdes.pdf"
+      text="presentation" %}).
     Many w11 modules are implemented in Jiri's two-process design methodology
     and make heavy use of VHDL records, within entities but also in interfaces.
     The best example of this methodology is Jiri Gaislers's 
-    <a href="http://www.gaisler.com/cms/index.php?option=com_content&amp;task=view&amp;id=13&amp;Itemid=53">LEON3 implementation</a>,
+    {% include wbm-link.html
+      date="20091017133915"
+      link="http://www.gaisler.com/cms/index.php?option=com_content&amp;task=view&amp;id=13&amp;Itemid=53"
+      text="LEON3 implementation" %},
     another is for example the 
     <a href="http://opencores.org/project,mblite">MB-Lite core</a> 
     on OpenCores.</li>
