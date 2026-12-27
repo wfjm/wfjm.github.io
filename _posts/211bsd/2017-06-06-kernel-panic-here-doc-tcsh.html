@@ -321,19 +321,19 @@ cd /usr/src/sys/pdp
   
 diff mch_fpsim.s.orig mch_fpsim.s
 249c249
-<       mov     $SIGTRAP.,r0
+&lt;       mov     $SIGTRAP.,r0
 ---
 >       mov     $SIGTRAP,r0     / wfjm: fixed constant usage, here and below
 252c252
-<       mov     $SIGILL.,r0
+&lt;       mov     $SIGILL.,r0
 ---
 >       mov     $SIGILL,r0
 257c257
-<       mov     $SIGSEGV.,r0
+&lt;       mov     $SIGSEGV.,r0
 ---
 >       mov     $SIGSEGV,r0
 273c273
-<       mov     $SIGFPE.,r0
+&lt;       mov     $SIGFPE.,r0
 ---
 >       mov     $SIGFPE,r0  
 </pre>
@@ -364,18 +364,18 @@ diff sh.dol.c.orig sh.dol.c
 
 diff sh.glob.c.orig sh.glob.c
 536,547d535
-< rscan(t, f)
-<     register Char **t;
-<     void    (*f) ();
-< {
-<     register Char *p;
-< 
-<     while (p = *t++)
-<       while (*p)
-<           (*f) (*p++);
-< }
-< 
-< void
+&lt; rscan(t, f)
+&lt;     register Char **t;
+&lt;     void    (*f) ();
+&lt; {
+&lt;     register Char *p;
+&lt; 
+&lt;     while (p = *t++)
+&lt;       while (*p)
+&lt;           (*f) (*p++);
+&lt; }
+&lt; 
+&lt; void
 </pre>
 
 <h3>BSD2.11 patch 453 (2019-10-15)</h3>

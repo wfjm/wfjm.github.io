@@ -15,7 +15,9 @@
       <tr>
         <td>{{ post.date | date: "%Y-%m-%d" }}</td>
         <td><a href="{{ post.url }}">{{ post.title }}</a></td>
-        <td>{{ post.excerpt | strip_html | truncate: 80}}</td>
+        <td>{{ post.content | split: "<p>" | slice: 1 | first
+                            | split: "</p>" | first | strip_html
+                            | normalize_whitespace | truncate: 80 }}</td>
       </tr>
     {% endfor %}
   </tbody>

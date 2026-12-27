@@ -15,10 +15,10 @@
           <a href="/debug/"
              title="Site debug tools">
             <i class="fa fa-wrench abutton"></i></a>
-          <a href="https://validator.w3.org/check/referer"
+          {% assign checkuri = site.url | append: page.url | url_encode %}
+          <a href="https://validator.w3.org/check?uri={{checkuri}}"
              title="Validate HTML">
             <i class="fa fa-html5 abutton"></i></a>
-          {% assign checkuri = site.url | append: page.url | url_param_escape %}
           <a href="https://validator.w3.org/checklink?uri={{checkuri}}"
              title="Validate links">
             <i class="fa fa-link abutton"></i></a>

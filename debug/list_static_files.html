@@ -17,7 +17,7 @@ my:
     </tr>
   </thead><tbody>
     {% for f in files_sorted %}
-      {% assign checkuri = site.url | append: f.path | url_param_escape %}
+      {% assign checkuri = site.url | append: f.path | url_encode %}
       <tr>
         <td><a href="{{f.path}}">{{f.path}}</a></td>
         <td>{{f.extname}}</td>

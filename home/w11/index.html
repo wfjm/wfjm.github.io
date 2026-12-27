@@ -182,7 +182,9 @@ items are:
     <li>
       {{ post.date | date: "%Y-%m-%d" }}:
       <a href="{{ post.url }}">{{ post.title }}</a> - 
-      <i> {{ post.excerpt | strip_html | truncate: 80}} </i>
+      <i> {{ post.content | split: "<p>" | slice: 1 | first
+                          | split: "</p>" | first | strip_html
+                          | normalize_whitespace | truncate: 80 }} </i>
     </li>
   {% endfor %}
 </ul>

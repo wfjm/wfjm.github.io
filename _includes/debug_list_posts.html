@@ -14,7 +14,7 @@
     </tr>
   </thead><tbody>
     {% for p in include.posts reversed %}
-      {% assign checkuri = site.url | append: p.url | url_param_escape %}
+      {% assign checkuri = site.url | append: p.url | url_encode %}
       <tr>
         <td><a href="{{p.url}}">{{p.url}}</a></td>
         <td>{{p.date | slice: 0,10}}</td>
