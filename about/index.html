@@ -2,46 +2,47 @@
 title: "About wfjm"
 #
 my:
-  changedate: 2022-09-14
+  changedate: 2026-12-28
 ---
 
-<h2 id="h_who">Who am I</h2>
+<h2 id="h_who">Who I am</h2>
 <p>
 Since secondary school, my interests have been physics, electronics, and
 computing.
-A brief (and easy to find) CV:
+A brief CV:
 </p>
 <ul>
   <li>studied physics at the
-    <a href="http://www.uni-koeln.de/">University of Cologne</a>,</li>
+    <a href="https://www.uni-koeln.de/">University of Cologne</a>,</li>
   <li>went on to the <a href="https://www.mpi-hd.mpg.de/mpi/en/start/">
       Max Planck Institute for Nuclear Physics</a> in Heidelberg,</li>
-  <li>earned a degree in experimental nuclear physics from
-    <a href="http://www.uni-heidelberg.de/index_e.html">
+  <li>earned a PhD in experimental nuclear physics from
+    <a href="https://www.uni-heidelberg.de/en">
       Heidelberg University</a> with an experiment conducted at
     <a href="https://home.cern/">CERN</a> on the
     <a href="https://home.cern/science/accelerators/synchrocyclotron">
       Synchrocyclotron</a>,</li>
   <li>worked as a postdoctoral fellow at
     <ul>
-      <li><a href="http://www.gsi.de">GSI</a> in Darmstadt</li>
-      <li><a href="http://www.lbl.gov">
+      <li><a href="https://www.gsi.de">GSI</a> in Darmstadt</li>
+      <li><a href="https://www.lbl.gov">
           Lawrence Berkeley National Laboratory (LBL)</a> 
         in Berkeley on experiments at the
         <a href="https://en.wikipedia.org/wiki/Bevatron">Bevatron</a></li>
     </ul>
-  <li>came back to <a href="http://www.gsi.de">GSI</a> when the
-    SIS-18 accelerator upgrade started operation,</li>
-  <li>and finally engaged in the 
+  </li>
+  <li>came back to <a href="https://www.gsi.de">GSI</a> when the
+    SIS-18 synchrotron started operation,</li>
+  <li>and finally worked on the
     <a href="https://en.wikipedia.org/wiki/Facility_for_Antiproton_and_Ion_Research">FAIR</a>
     project.
   </li>
 </ul> 
 
 <p>
-Due to my interest vector <code>[physics,electronics,computing]</code> I
-concentrated on the technical aspects of experiments, mainly on the
-sectors of front-end electronics, data acquisition, and data analysis.
+Given my interest vector <code>[physics,electronics,computing]</code>, I
+concentrated on the technical aspects of experiments, mainly in the
+areas of front-end electronics, data acquisition, and data analysis.
 Over time I've worked with many
 </p>
 <ul>
@@ -56,7 +57,7 @@ Over time I've worked with many
     DEC VAX,
     DEC Alpha,
     TI TMS320C62xx,
-    Intel IA-64
+    x86-64
   </li>
   <li>operating systems:
     DEC OS/8,
@@ -66,11 +67,12 @@ Over time I've worked with many
     DEC VMS,
     BSD Unix,
     SunOS,
-    OS-9,
+    Microware OS-9,
     Linux,
     (Windows when forced)
   </li>
   <li>languages: 
+    System/360 and System/370 assembler,
     FORTRAN, 
     Simula, 
     PDP-11 assembler, 
@@ -86,10 +88,9 @@ Over time I've worked with many
     </li>
 </ul>
 <p>
-My initial contact with computers was an IBM/360 assembler course during
-secondary school, and later during undergraduate times via 
-<a href="https://en.wikipedia.org/wiki/Punched_card">
-  punched cards</a>, which were sent via
+My first contact with computers was an IBM System/360 assembler course during
+secondary school. As an undergraduate, I submitted jobs on
+<a href="https://en.wikipedia.org/wiki/Punched_card">punched cards</a> via
 <a href="https://en.wikipedia.org/wiki/Remote_job_entry">
   remote job entry (RJE)</a> stations to a
 <a href="https://en.wikipedia.org/wiki/Mainframe_computer">
@@ -97,15 +98,11 @@ secondary school, and later during undergraduate times via
 </p>
 
 <p>
-The first real hands-on experience was with 
-DEC PDP-11
-systems running under
-RT-11
-and
-RSX-11. 
+My first real hands-on experience was with
+DEC PDP-11 systems running under RT-11 and RSX-11.
 These systems were used for many years as a central element in
 <a href="https://en.wikipedia.org/wiki/Data_acquisition">data acquisition</a>
-systems, and my role was often to squeeze the last grain of performance out
+systems, and my role was often to squeeze the last bit of performance out
 of them. So I naturally learned a lot about the hardware and software stack.
 The data for my diploma thesis was collected with a PDP-11/20. For data
 analysis, we had a PDP-11/45, which also served as an RJE station for a
@@ -116,19 +113,18 @@ crates directly attached to the
 <a href="https://en.wikipedia.org/wiki/Unibus">UNIBUS</a>.
 The final setup was a multiprocessor system with
 <a href="https://en.wikipedia.org/wiki/DEC_J-11">J-11</a> based processors
-(a CES ACC 2180 from CES/Geneva) in each CAMAC crate, which were read out via
-an MBD <em>'Micro-controlled Branch Driver'</em>
-(from <a href="https://www.bira.com/about.html">BiRa</a>/Albuquerque),
-which in turn was attached to the UNIBUS of a VAX-750. Bare metal MACRO-11
-assembler for raw speed on the J-11 front-ends, micro-coding on the
-MBD for throughput of the data transport, and all the conveniences of
-VMS on the back-end VAX-750. It was really fun to develop this system.
+(ACC 2180 from CES/Geneva) in each CAMAC crate. They were read out via
+an MBD <em>Microprogrammed Branch Driver</em> (see LANL reports
+<a href="https://www.osti.gov/biblio/4665705">LA-4916-MS</a>
+and <a href="https://www.osti.gov/biblio/4434254">LA-5404-MS</a>),
+which in turn was attached to the UNIBUS of a VAX-11/750. We used bare-metal
+MACRO-11 assembler for raw speed on the J-11 front-ends, microcode on the
+MBD for data throughput, and all the conveniences of
+VMS on the back-end VAX-11/750. Developing this system was great fun.
 </p>
 
 <p>
-I started building electronic gadgets in secondary school, 
-based on very basic
-
+I started building electronic gadgets in secondary school, using simple
 <a href="https://en.wikipedia.org/wiki/7400_series">SN7400</a> series 
 <a href="https://en.wikipedia.org/wiki/Transistor%E2%80%93transistor_logic">
   TTL</a>
@@ -136,10 +132,9 @@ and
 <a href="https://en.wikipedia.org/wiki/4000_series">CD4000</a> series
 <a href="https://en.wikipedia.org/wiki/CMOS">CMOS</a>
 circuits. 
-Later my focus was mainly on using electronics and computers in the most 
-efficient way, but on one occasion I had to manage the design and 
-implementation of a quite complex electronics system, learned in depth
-how to use
+Initially, my focus was mainly on using electronics and computers in the most
+efficient way. Later, I had to manage the design and implementation of a quite
+complex electronics system, learned in depth how to use
 <a href="https://en.wikipedia.org/wiki/Field-programmable_gate_array">FPGAs</a>
 and
 <a href="https://en.wikipedia.org/wiki/Digital_signal_processor">DSPs</a>,
@@ -148,12 +143,12 @@ and ended up writing all the FPGA firmware in
 </p>
 
 <p>
-In 2006 I was looking for a nice but ambitious pastime project. 
-By chance, I stumbled over a box with a bunch of old DEC PDP-11 manuals.
-Combined with my old affection for PDP-11s, that quickly became what now
-is the <a href="/home/w11/">w11 project</a>.
+In 2006 I was looking for an ambitious pastime project.
+By chance, I stumbled upon a box with old DEC PDP-11 manuals.
+Combined with my affection for PDP-11s, that quickly became what is
+now the <a href="/home/w11/">w11 project</a>.
 2.11BSD 
-quickly became the prime candidate for the operating system to run on my w11,
+soon emerged as the prime candidate for the operating system to run on my w11,
 which in turn triggered my 
 <a href="/home/211bsd/">2.11BSD</a>
 and the
@@ -173,16 +168,15 @@ The operating system plus many compilers are conveniently available as a
 {% include wbm-link.html
   date="20230323192244"
   link="http://wotho.ethz.ch/tk4-/"
-  text="Turnkey System" %}. That quickly
-brought back memories of the '70s and early '80s, and led to another
-sector of retro-computing activities, the
-<a href="{{site.my.mvs_lt.blob}}/README.md">
-mvs38j-langtest</a> project.
-Digging deeper into Hercules performance issues and the quest for the fastest
-assembler code led to the
-<a href="{{site.my.mvs_sp.blob}}/README.md">s370-perf</a>
-project. In both projects, a large number of batch jobs must be handled, which
-triggered the development of some tools, which now form the
+  text="Turnkey System" %}. That
+brought back memories of the '70s and early '80s, and led to the
+<a href="/home/mvs/">MVS branch</a> of my retro-computing activities and the
+<a href="{{site.my.mvs_lt.blob}}/README.md">mvs38j-langtest</a> project.
+My interest in Hercules performance and the quest for the fastest assembler
+code led to the
+<a href="{{site.my.mvs_sp.blob}}/README.md">s370-perf</a> project.
+Both projects involve a large number of batch jobs.
+The tools I developed to handle them became the
 <a href="{{site.my.mvs_ht.blob}}/README.md">
 herc-tools</a> project.
 </p>
