@@ -31,14 +31,22 @@ In 2023, Rob Prins started a successor project,
 It uses
 <a href="https://sdl-hercules-390.github.io/html/">SDL Hercules 4.x Hyperion</a>
 instead of
-<a href="http://www.hercules-390.eu/">Legacy Hercules 3.x</a>
+{% include wbm-link.html
+  date="20171208174241"
+  link="http://www.hercules-390.eu/"
+  text="Legacy Hercules 3.x" %}
 and has many structural improvements compared to tk4-.
 </p>
 
 <p>
-I'm currently not planning to adapt the
+There are currently no concrete plans to adapt the
 <a href="{{site.my.mvs_ht.top}}">herc-tools</a> to tk5 or to rerun the
 <a href="{{site.my.mvs_sp.top}}">s370-perf</a> and
 <a href="{{site.my.mvs_lt.top}}">mvs38j-langtest</a> tests on Hercules 4.x,
 which is most likely faster.
+However, the <a href="/home/w11/proj/roadmap.html">w11 roadmap</a> contains
+the idea of adding a DU11 synchronous line interface and using it to link a
+w11 to an emulated IBM mainframe based on tk5.
+If this idea is picked up in the far future, the mvs project might be
+revisited too.
 </p>
