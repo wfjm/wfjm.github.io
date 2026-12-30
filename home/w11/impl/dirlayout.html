@@ -2,7 +2,7 @@
 title:  "Directory Layout"
 #
 my:
-  changedate: 2022-12-23
+  changedate: 2026-12-30
 #
   style: |
     .dl {
@@ -69,6 +69,7 @@ my:
   - ["rtl/sys_gen/w11a/nexys4d_bram","    - w11a SoC for Digilent Nexys A7 (BRAM only)"]
   - ["rtl/sys_gen/w11a/s3board",     "    - w11a SoC for Digilent S3board"]
   - ["rtl/vlib",                     "- VHDL component libs"]
+  - ["rtl/vlib/cdclib",              "  - clock domain crossing"]
   - ["rtl/vlib/comlib",              "  - communication"]
   - ["rtl/vlib/genlib",              "  - general"]
   - ["rtl/vlib/memlib",              "  - memory"]
@@ -81,7 +82,9 @@ my:
   - ["tools",                        "helper programs"]
   - ["tools/asm-11",                 "- PDP-11 assembler code"]
   - ["tools/bin",                    "- scripts and binaries"]
+  - ["tools/dasm-11",                "- PDP-11 disassembler code"]
   - ["tools/dox",                    "- Doxygen documentation configuration"]
+  - ["tools/e11",                    "- configuration files for E11 PDP-11 emulator"]
   - ["tools/exptest",                "- configuration files for ostest etc."]
   - ["tools/fx2",                    "- Firmware for Cypress FX2 USB Interface"]
   - ["tools/gwstart",                "- environment for the gwstart command"]

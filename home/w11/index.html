@@ -2,67 +2,68 @@
 title: "w11: PDP-11/70 CPU and SoC"
 #
 my:
-  changedate: 2026-12-25
+  changedate: 2026-12-30
 #
   milestones:
+  - dat: Jan-2023
+    txt: w11a CPU <i>passes the DEC XXDP diagnostics</i>.
   - dat: Jun-2019
-    txt: <b>buffered</b> character devices (DZ11,LP11,PC11); added <b>DZ11</b>;
-         now <i>complete I/O system</i>.
+    txt: <b>DZ11</b> added; character devices (DZ11, LP11, PC11) now
+         <b>buffered</b>. <i>I/O system complete</i>.
   - dat: Jan-2019
-    txt: <b>Vivado Memory Interface Generator</b> support added, w11a systems
+    txt: <b>Vivado Memory Interface Generator</b> support added. w11a systems
          now use the <b>DDR memory</b> on <b>Arty</b> and
-         <b>Nexys4 DDR</b> boards.
+         <b>Nexys A7</b> boards.
   - dat: Aug-2018
-    txt: <b>Digilent Cmod A7</b> port of w11a added, the lowest cost
-         system so far.
+    txt: w11a ported to <b>Digilent Cmod A7</b>, the lowest cost system so far.
   - dat: Jun-2017
-    txt: added <b>DEUNA</b> Ethernet controller; functionally restricted,
-         allows <i>2.11BSD with full networking</i>. 
+    txt: <b>DEUNA</b> Ethernet controller added. Functionally restricted, but
+         allows <i>2.11BSD with full networking</i>.
   - dat: Dec-2016
-    txt: <a href="https://wfjm.github.io/blogs/w11/2016-12-11-w11-moved-to-github.html">
-         moved project</a> from OpenCores to GitHub, now under
+    txt: <a href="/blogs/w11/2016-12-11-w11-moved-to-github.html">
+         Project moved</a> from OpenCores to GitHub, now under
          <a href="https://github.com/wfjm/w11">
            <i class="fa fa-github"></i> wfjm/w11</a>.
   - dat: Jun-2015
-    txt: added <b>RH70 + RP/RM</b> disks; <b>TM11/TU10</b> tapes;
-         now <i>complete mass storage system</i>.
+    txt: <b>RH70 + RP/RM</b> disks and <b>TM11/TU10</b> tapes added.
+         <i>Mass storage system complete</i>.
   - dat: Mar-2015
-    txt: use <b>Vivado</b>; <b>Artix-7</b> ports added (for <b>Basys3</b> and
-         <b>Nexys4</b>); added <b>RL01/RL02</b> disks.
+    txt: <b>Vivado</b> support, <b>Artix-7</b> ports (<b>Basys3</b> and
+         <b>Nexys4</b>) and <b>RL01/RL02</b> disks added.
   - dat: Apr-2013
-    txt: new <b>C++/Tcl backend server</b>, w11a designs operate with
+    txt: <b>C++/Tcl backend server</b> added. w11a designs now operate with
          <b>rlink over USB</b>.
   - dat: Jan-2012
-    txt: <b>Cypress FX2 USB controller</b> support added, rlink and config over
-         USB.
+    txt: <b>Cypress FX2 USB controller</b> support added. rlink and FPGA
+         configuration over USB.
   - dat: Dec-2011
-    txt: <b>Spartan-6</b> port of w11a added (for <b>Digilent Nexys3</b> board).
+    txt: w11 ported to <b>Spartan-6</b> (for <b>Digilent Nexys3</b> board).
   - dat: Jul-2010
     txt: <a href="http://opencores.org/project,w11">OpenCores project w11</a>
          created; <b>w11a V0.5 tagged</b> and released.
   - dat: May-2010
-    txt: w11a systems ported to <b>Digilent Nexys2</b> board; lots of cleanups.
+    txt: w11a ported to <b>Digilent Nexys2</b> board; many cleanups.
   - dat: Sep-2009
-    txt: <b>2.11BSD UNIX boots</b> to multi-user mode on w11a on FPGA.
+    txt: <b>2.11BSD UNIX booted</b> to multi-user mode on w11a on FPGA.
   - dat: Aug-2009
-    txt: <b>UNIX 5th Edition boots</b> on w11a on FPGA.
+    txt: <b>5th Edition UNIX booted</b> on w11a on FPGA.
   - dat: Jun-2009
-    txt: Found <a href="http://www.bitsavers.org/pdf/dec/pdp11/1174/EK-70MP-TM_PRE_1170mp_Prelim_Technical_Manual_1977.pdf">
-         11/70mP system manual</a> on
+    txt: <a href="http://www.bitsavers.org/pdf/dec/pdp11/1174/EK-70MP-TM_PRE_1170mp_Prelim_Technical_Manual_1977.pdf">
+         11/70mP system manual</a> found on
          <a href="http://www.bitsavers.org/pdf/dec/pdp11/1174/">bitsavers</a>.
          Most of IIST implemented. Too early, but fun.
   - dat: Dec-2008
-    txt: Finished the last of three 2.11BSD patches, now
-         <a href="https://wfjm.github.io/blogs/211bsd/2009-01-04-patch-446+447.html">
+    txt: Last of three 2.11BSD patches finished. Now
+         <a href="/blogs/211bsd/2009-01-04-patch-446+447.html">
          2.11BSD boots off an RK05 disk set</a> and
-         <a href="https://wfjm.github.io/blogs/211bsd/2007-01-03-patch-445.html">
+         <a href="/blogs/211bsd/2007-01-03-patch-445.html">
          runs on an 11/70 without FPP</a> in SimH.
   - dat: Mar-2008
-    txt: Full system with CPU, cache, and minimal I/O system runs on FPGA.
+    txt: Full system with CPU, cache, and minimal I/O system running on FPGA.
   - dat: Sep-2007
-    txt: rri (rbus+rlink) implemented, w11a runs on FPGA (Digilent S3BOARD).
+    txt: rri (rbus+rlink) implemented; w11a running on FPGA (Digilent S3board).
   - dat: Sep-2006
-    txt: CPU and MMU implemented, simple test codes run.
+    txt: CPU and MMU implemented; simple test codes run.
   - dat: Jun-2006
     txt: Re-discovered a pile of PDP-11 manuals in a forgotten box full of old
          paperwork. This triggered the idea, and with
@@ -77,7 +78,7 @@ my:
 
 <!-- Fig. D-1 -->
 {% capture caption_Fig_D_1 %}
-    Fig D-1: A PDP-11/70 Console. These display and switch consoles 
+    Fig D-1: A PDP-11/70 console. These display and switch consoles
     were the hallmark of the PDP-11 computers in the '70s.
     Picture courtesy of Henk Gooijen, see also
     <a href="http://www.pdp-11.nl/">Henk's PDP-11 collection</a>.
@@ -91,18 +92,23 @@ my:
 <h2 id="h_description">Description</h2>
 
 <p>
-The project contains the VHDL code for a complete
-<a href="https://en.wikipedia.org/wiki/Digital_Equipment_Corporation">DEC</a> 
-<a href="https://en.wikipedia.org/wiki/PDP-11">PDP-11</a> 
-system: a <b>PDP-11/70</b> CPU with a memory management unit, but without a 
-floating-point unit, a complete set of mass storage peripherals (RK11/RK05,
-RL11/RL02, RK70/RP06, TM11/TU10) and a rather complete set of
-<a href="https://en.wikipedia.org/wiki/Unibus">UNIBUS</a> 
-peripherals (DL11, LP11, PC11, and DEUNA), and last but not least a cache
-and  memory controllers for SRAM, PSRAM, and SDRAM (via Xilinx MIG core).
+The <b>w11</b> project is a VHDL implementation of a
+<a href="https://en.wikipedia.org/wiki/Digital_Equipment_Corporation">DEC</a>
+<a href="https://en.wikipedia.org/wiki/PDP-11">PDP-11/70</a> system that runs
+on FPGAs and boots historical operating systems. It includes:
 </p>
+<ul>
+  <li><b>CPU</b>: PDP-11/70 with memory management unit, but without
+    floating-point unit</li>
+  <li><b>Mass storage</b>: RK11/RK05, RL11/RL02, and RH70/RP06 disks,
+    TM11/TU10 tapes</li>
+  <li><b><a href="https://en.wikipedia.org/wiki/Unibus">UNIBUS</a>
+    peripherals</b>: DL11, DZ11, LP11, PC11, and DEUNA</li>
+  <li><b>Memory</b>: cache and controllers for SRAM, PSRAM, and SDRAM
+    (via Xilinx MIG core)</li>
+</ul>
 <p>
-The design is <b>FPGA proven</b> and 
+The design is <b>FPGA proven</b> and
 currently runs on Digilent
 <a href="{{site.my.w11.blob}}/rtl/sys_gen/w11a/cmoda7/README.md">Cmod A7</a>,
 <a href="{{site.my.w11.blob}}/rtl/sys_gen/w11a/arty/README.md">Arty A7</a>,
@@ -122,18 +128,18 @@ for more information.
 <p>
 <a href="https://en.wikipedia.org/wiki/Research_Unix">5th Edition UNIX</a>,
 <a href="https://en.wikipedia.org/wiki/Version_7_Unix">7th Edition UNIX</a>,
-and 
-<a
-href="https://en.wikipedia.org/wiki/Berkeley_Software_Distribution">2.11BSD UNIX</a> 
+and
+<a href="https://en.wikipedia.org/wiki/Berkeley_Software_Distribution">
+  2.11BSD UNIX</a> 
 are known to boot; the hardware should also support
-<a href="https://en.wikipedia.org/wiki/RT-11">DEC RT11</a> and
+<a href="https://en.wikipedia.org/wiki/RT-11">DEC RT-11</a> and
 <a href="https://en.wikipedia.org/wiki/RSX-11">RSX-11M</a>, see section
 <a href="/home/w11/inst/systems.html">Running Systems</a>
 for more information.
 </p>
 <p>
 This is a <b>retrocomputing project</b>, rebuilding hardware from the late '70s
-and running historical software. To get into the mood, see 
+and running historical software. To get into the mood, see
 <a href="#Fig_D-1">Figure D-1</a>, an 11/70 console, and
 <a href="/home/w11/impl/#Fig_F-2">Figure F-2</a>, a baseline system setup.
 </p>
@@ -160,7 +166,8 @@ For more details see the sections:
     <a href="/home/w11/impl/sourceview.html">Source Code View</a>
   </li>
   <li>Installation:
-    <a href="/home/w11/inst/index.html">Downloads</a>,
+    <a href="/home/w11/inst/">Downloads</a>,
+    <a href="/home/w11/inst/boards.html">FPGA Boards</a>,
     <a href="/home/w11/inst/buildsystem.html">Build System</a>,
     <a href="/home/w11/inst/systems.html">System Images</a>
   </li>
@@ -174,14 +181,14 @@ For more details see the sections:
 
 <h2 id="h_news">Latest News</h2>
 <p>
-For project news, look at the <a href="/blogs/w11">w11 blog</a>; the latest
+For project news, look at the <a href="/blogs/w11/">w11 blog</a>; the latest
 items are:
 </p>
 <ul>
   {% for post in site.categories["w11"] limit: 5 %}
     <li>
       {{ post.date | date: "%Y-%m-%d" }}:
-      <a href="{{ post.url }}">{{ post.title }}</a> - 
+      <a href="{{ post.url }}">{{ post.title }}</a> -
       <i> {{ post.content | split: "<p>" | slice: 1 | first
                           | split: "</p>" | first | strip_html
                           | normalize_whitespace | truncate: 80 }} </i>
@@ -191,7 +198,7 @@ items are:
 
 <h2 id="h_related">Related Projects</h2>
 <p>
-The work on the CPU and SoC triggered several related activities
+The work on the CPU and SoC triggered several related activities:
 </p>
 <ul>
   <li><a href="/home/211bsd/">2.11BSD studies</a></li>
@@ -201,7 +208,7 @@ The work on the CPU and SoC triggered several related activities
 <h2 id="h_milestones">Major Milestones</h2>
 
 <p>
-As this is a 'leisure time project', things evolve at a modest pace. Key
+As this is a 'spare-time project', things evolve at a modest pace. Key
 milestones so far were:
 </p>
 <table class="trtoggle">

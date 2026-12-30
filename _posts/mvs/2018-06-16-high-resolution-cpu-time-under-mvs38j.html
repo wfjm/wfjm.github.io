@@ -9,7 +9,7 @@ my:
 <p>
 The <code>s370_perf</code> instruction time benchmark (see
 <a href="{{site.my.mvs_sp.top}}">project</a> and
-<a href="https://wfjm.github.io/blogs/mvs/2018-05-06-hercules-instruction-times-first-analysis.html">posting</a>)
+<a href="/blogs/mvs/2018-05-06-hercules-instruction-times-first-analysis.html">posting</a>)
 currently uses the elapsed time retrieved with <code>STCK</code> for all
 timing measurements. Mark L. Gaubatz rightly commented that CPU time
 should be used as the basis of all performance measurements (see
@@ -71,7 +71,7 @@ proper solution. The comment effectively states:
 of the last dispatch. So I searched the whole <code>MVS 3.8J</code> code base
 for code using <code>LCCADTOD</code>. Easy to do after a full export with the
 hercexport tool (see posting on
-<a href="https://wfjm.github.io/blogs/mvs/2018-06-03-hercexport-and-tk4m-takeout.html">
+<a href="/blogs/mvs/2018-06-03-hercexport-and-tk4m-takeout.html">
 hercexport and tk4- takeout</a>). A simple
 </p>
 <pre class="code">

@@ -24,9 +24,9 @@ my:
 <h2 id="h_microarchitecture">The w11a microarchitecture</h2>
 <p>
 The microarchitecture of the w11a core is similar to the original 11/70 
-processor, the KB11-C CPU. Little parallelism and pipelining, just prefetch 
-of the next instruction, and even that only when the current instruction has a 
-register destination. The goal was '<i>to get it working</i>'.
+processor, the KB11-C CPU. There is little parallelism or pipelining, just a
+prefetch of the next instruction, and even that only when the current
+instruction has a register destination. The goal was '<i>to get it working</i>'.
 The w11a core 
 (see <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_core.vhd">pdp11_core.vhd</a>) 
 is composed of four main units:
@@ -65,7 +65,7 @@ document
 
 <p>
 The strict separation of the main state machine and data path helped a lot
-to control the logic path length. A large number of control signals
+in controlling the logic path length. A large number of control signals
 between these entities were packed into VHDL records 
 (see definitions in 
 <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11.vhd">pdp11.vhd</a>)
@@ -76,7 +76,7 @@ so the port lists stayed at a reasonable length.
 <p>
 A very simple bus structure called <b>ibus</b> is used to connect the
 CPU with control registers within the processor, e.g. in the MMU, and the
-peripherals. The ibus is a simple synchronous single master - multiple slave 
+peripherals. The ibus is a simple synchronous single-master, multiple-slave 
 bus. The control signals support the bus cycle types 
 of a <a href="https://en.wikipedia.org/wiki/Unibus">UNIBUS</a>. To support
 the I/O emulation and the debug interface, additional access modifiers 
@@ -84,9 +84,9 @@ were added to distinguish between 'CPU', 'console', and 'remote access' cycles.
 The ibus (see definitions in 
 <a href="{{site.my.w11.blob}}/rtl/ibus/iblib.vhd">iblib.vhd</a>)
 is implemented with two VHDL records, a master request and a slave response,
-giving very compact port maps. The slave responses are simply or'ed.
-The handling of an interrupt request and acknowledge is done with separate
-signals; the interrupt line to vector/priority mapping is done by an
+giving very compact port maps. The slave responses are simply ORed.
+Interrupt request and acknowledge use separate signals;
+the interrupt line to vector/priority mapping is done by an
 arbiter module (see <a
 href="{{site.my.w11.blob}}/rtl/ibus/ib_intmap.vhd">ib_intmap.vhd</a>).
 A system has one ibus per processor core; a multi-core system will have
@@ -128,7 +128,7 @@ an instrumentation standard very often used with a PDP-11 in DAQ systems).
 </p>
 
 <p>
-The rbus can be used to build a direct 16 bit memory-mapped interface to 
+The rbus can be used to build a direct 16-bit memory-mapped interface to 
 another processor. With the <b>rlink</b> protocol, the rbus can also be 
 controlled via any bi-directional byte stream communication channel. 
 In this case, the rlink-to-rbus bridge (see
@@ -136,7 +136,7 @@ In this case, the rlink-to-rbus bridge (see
 is the local rbus master which can be remotely controlled from a
 <b>backend server</b> via the communication channel. The rlink protocol
 supports register reads and writes, block transfers, and simple interrupt
-handling via 'attention' messages. It is protected with a 18 bit CRC (see 
+handling via 'attention' messages. It is protected with a 18-bit CRC (see 
 <a href="{{site.my.w11.blob}}/rtl/vlib/comlib/crc16.vhd">crc16.vhd</a>)
 to detect transmission errors. The implementation is based on an extended symbol
 space with 261 symbols, 256 to represent the states of a data byte and 5
@@ -144,12 +144,12 @@ additional symbols <code>IDLE</code>, <code>SOP</code>, <code>EOP</code>,
 <code>NAK</code>, and <code>ATTN</code> used as packet delimiters
 and for other control purposes, and was inspired by the usage of D- and 
 K-symbols in optical link protocols. The symbol space is mapped into an
-8 bit data stream with a simple escaping mechanism (see 
+8-bit data stream with a simple escaping mechanism (see 
 <a href="{{site.my.w11.blob}}/rtl/vlib/comlib/cdata2byte.vhd">cdata2byte.vhd</a>
 and 
 <a href="{{site.my.w11.blob}}/rtl/vlib/comlib/byte2cdata.vhd">
   byte2cdata.vhd</a>).
-These 9 bit to 8 bit interface adapters provide a FIFO buffered byte-wide 
+These 9-bit to 8-bit interface adapters provide a FIFO buffered byte-wide 
 rlink interface used in all systems
 (see also
 <a href="{{site.my.w11.blob}}/rtl/vlib/rlink/rlink_core8.vhd">
@@ -190,8 +190,8 @@ In the current systems, the rlink communication is done via
       fx2_2fifoctl_ic.vhd</a>)
     provides two endpoints and a data transfer speed of up to 30 MByte/sec and
     a request-response rate of 4 kHz, limited by the USB 2.0 timing structure.
-    The FX2 firmware supports, besides data transfers to a running FPGA design,
-    also the configuration of the FPGA via JTAG (see
+    The FX2 firmware supports not only data transfers to a running FPGA design,
+    but also the configuration of the FPGA via JTAG (see
     <a href="{{site.my.w11.tree}}/tools/fx2/src">sources</a>
     and
     <a href="{{site.my.w11.tree}}/tools/fx2/bin">pre-built images</a>).
@@ -277,7 +277,7 @@ behavior expected by the original drivers. The 'remote' semantics of
 some registers is therefore sometimes not just the read/write mirror image
 of the 'local' semantics, as in the DL11 case, but quite different.
 For example, in the RK11 controller, a write to the maintenance register
-<code>rkmr</code> is essentially a noop when done from the CPU but used
+<code>rkmr</code> is essentially a no-op when done from the CPU but used
 for all kinds of control functions when done via rbus.
 </p>
 
@@ -287,9 +287,9 @@ So far the w11a has only been used on Xilinx Spartan-3, Spartan-6 and Series-7
 FPGAs, but it is expected that porting to other Xilinx FPGAs is easy.
 The only vendor-specific constructs are the I/O buffers and the memories,
 both encapsulated in
-<a href="{{site.my.w11.tree}}/rtl/vlib/memlib">memlib</a>
+<a href="{{site.my.w11.tree}}/rtl/vlib/xlib">xlib</a>
 and  
-<a href="{{site.my.w11.tree}}/rtl/vlib/xlib">xlib</a>, respectively. 
+<a href="{{site.my.w11.tree}}/rtl/vlib/memlib">memlib</a>, respectively. 
 The w11a uses distributed RAMs for the general-purpose register file
 (see <a href="{{site.my.w11.blob}}/rtl/w11a/pdp11_gr.vhd">pdp11_gr.vhd</a>),
 the PAR/PDR register file in the MMU
